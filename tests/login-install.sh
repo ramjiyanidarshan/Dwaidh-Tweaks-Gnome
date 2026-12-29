@@ -29,6 +29,7 @@ echo '//' >> "$T/extension.js"; ok "notices an older design" '[ "$("$S" status)"
 touch "$W/refuse"; ! "$S" on; ok "takes itself back if GDM refuses" '[ "$(list)" = "$before" ]'
 X
 mkdir "$W/sys"; cp -rL /usr/share/gdm "$W/sys/gdm"; cp -r /usr/share/gnome-shell/extensions "$W/sys/extensions"; cp -r /usr/local/share/fonts "$W/sys/fonts"
+rm -rf "${W:?}/sys/extensions/macgreeter@local" "${W:?}/sys/gdm/dconf/95-dwaidh-tweaks" "${W:?}/sys/fonts/dwaidh-tweaks" # start clean, even if this computer has it
 bwrap --unshare-user --uid 0 --gid 0 --dev-bind / / --bind "$W/sys/gdm" /usr/share/gdm --bind "$W/sys/extensions" /usr/share/gnome-shell/extensions --bind "$W/sys/fonts" /usr/local/share/fonts \
   --ro-bind "$W/runuser" /usr/sbin/runuser --bind "$W/generate-config" /usr/share/gdm/generate-config \
   --setenv D "$D" --setenv W "$W" --setenv ME "$(id -un)" bash "$W/inside.sh" 2>&1 | tee "$W/result"

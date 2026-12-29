@@ -1,4 +1,4 @@
-    const ext = Main.extensionManager.lookup('macdock@local'); log('extension', ext?.state, ext?.error ?? '');
+    const ext = Main.extensionManager.lookup('macdock@local'); for (let i = 0; i < 50 && ext?.state !== 1; i++) await wait(100); log('extension', ext?.state, ext?.error ?? '');
     const ok = (n, c, ...x) => log(c ? 'PASS' : 'FAIL', n, ...(c ? [] : x)), W = () => ext.stateObj._widgets.widgets, {cpu, memory, graphics} = W(), bt = () => W().bluetooth;
     const at = `file://${ext.path}`, sys = await import(`${at}/widget-system.js`), blue = await import(`${at}/widget-bluetooth.js`);
     const put = async o => { GLib.file_set_contents(`${O}/../bt`, JSON.stringify(o)); await wait(900); };

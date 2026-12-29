@@ -41,5 +41,8 @@ for _ in $(seq 40); do [ -S "$W/run/bus" ] && break; sleep 0.1; done
 sleep 1; bash "$W/inside.sh"; kill $S $B
 X
 # A private bus and settings service, so your own settings cannot be reached.
-env -i PATH=/usr/bin:/bin HOME="$W/home" XDG_RUNTIME_DIR="$W/run" DBUS_SESSION_BUS_ADDRESS="unix:path=$W/run/bus" LANG=C.UTF-8 W="$W" D="$D" XDG_CURRENT_DESKTOP=ubuntu:GNOME bash "$W/session.sh" 2>&1 | tee "$W/result"
+# The computer's own login screen may already have the new look: hide it, so the test starts from a clean system.
+cp -r /usr/share/gnome-shell/extensions "$W/extensions"; rm -rf "${W:?}/extensions/macgreeter@local"
+bwrap --dev-bind / / --bind "$W/extensions" /usr/share/gnome-shell/extensions \
+  env -i PATH=/usr/bin:/bin HOME="$W/home" XDG_RUNTIME_DIR="$W/run" DBUS_SESSION_BUS_ADDRESS="unix:path=$W/run/bus" LANG=C.UTF-8 W="$W" D="$D" XDG_CURRENT_DESKTOP=ubuntu:GNOME bash "$W/session.sh" 2>&1 | tee "$W/result"
 ! grep -q FAIL "$W/result" && grep -q "PASS nothing left behind" "$W/result"

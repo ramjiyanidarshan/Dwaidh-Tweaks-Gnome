@@ -1,0 +1,23 @@
+/* Glass dialogs for GTK 4 apps. Written by Desktop Tweaks; empty while glass is off. */
+dialog-host > dialog:not(.osd) sheet {
+  background-color: rgb(246 246 249 / @LIGHT@%);
+  backdrop-filter: blur(@BLUR@px) saturate(1.6);
+  border-radius: 22px;
+  outline: 1px solid rgb(255 255 255 / 45%); outline-offset: -1px;
+  box-shadow: 0 14px 46px rgb(0 0 0 / 28%), 0 0 0 1px rgb(0 0 0 / 8%);
+}
+/* Pages inside a dialog would otherwise cover the glass. */
+dialog-host > dialog sheet navigation-view > navigation-view-page { background: none; }
+dialog-host > dialog floating-sheet > dimming, floating-sheet > dimming { background-color: rgb(0 0 0 / 14%); }
+/* These are windows of their own, so the desktop blurs what is behind them. */
+window.messagedialog, window.dialog.message, window.dialog-window.alert { background-color: rgb(246 246 249 / @LIGHTWINDOW@%); }
+window.messagedialog.csd:not(.solid-csd), window.dialog.message.csd:not(.solid-csd), window.dialog-window.alert.csd:not(.solid-csd) { border-radius: 18px; }
+dialog.alert .response-area > button, window.messagedialog .response-area > button, window.dialog-window.alert .response-area > button, window.dialog.message.csd .dialog-action-area > button { border-radius: 99px; }
+@media (prefers-color-scheme: dark) {
+  dialog-host > dialog:not(.osd) sheet {
+    background-color: rgb(28 31 38 / @TINT@%);
+    outline-color: rgb(255 255 255 / 16%);
+  }
+  dialog-host > dialog floating-sheet > dimming, floating-sheet > dimming { background-color: rgb(0 0 0 / 30%); }
+  window.messagedialog, window.dialog.message, window.dialog-window.alert { background-color: rgb(28 31 38 / @WINDOW@%); }
+}

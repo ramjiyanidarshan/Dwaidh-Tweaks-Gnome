@@ -1,0 +1,40 @@
+@import url("finder.css"); /* Files only; empty while Finder style is off */
+@import url("glass.css"); /* dialogs; empty while glass is off */
+/* Dark minimal: GTK 4 / libadwaita apps. Dark mode only; light mode stays stock. */
+@media (prefers-color-scheme: dark) {
+  @define-color window_bg_color #0f1115;
+  @define-color window_fg_color #e4e7ec;
+  @define-color view_bg_color #0b0d10;
+  @define-color view_fg_color #e4e7ec;
+  @define-color headerbar_bg_color #0f1115;
+  @define-color headerbar_fg_color #e4e7ec;
+  @define-color headerbar_shade_color rgb(255 255 255 / 7%);
+  @define-color headerbar_darker_shade_color rgb(255 255 255 / 9%);
+  @define-color sidebar_bg_color #13161b;
+  @define-color sidebar_fg_color #e4e7ec;
+  @define-color sidebar_border_color rgb(255 255 255 / 7%);
+  @define-color secondary_sidebar_bg_color #111418;
+  @define-color secondary_sidebar_fg_color #e4e7ec;
+  @define-color secondary_sidebar_border_color rgb(255 255 255 / 7%);
+  @define-color card_bg_color #161a20;
+  @define-color card_fg_color #e4e7ec;
+  @define-color dialog_bg_color #161a20;
+  @define-color dialog_fg_color #e4e7ec;
+  @define-color popover_bg_color #1a1f26;
+  @define-color popover_fg_color #e4e7ec;
+}
+
+/* macOS-style window buttons */
+windowcontrols > button.close, windowcontrols > button.minimize, windowcontrols > button.maximize {
+  min-width: 14px; min-height: 14px; padding: 0 3px; margin: 0;
+  background: none; box-shadow: none;
+}
+windowcontrols > button.close > image, windowcontrols > button.minimize > image, windowcontrols > button.maximize > image {
+  min-width: 14px; min-height: 14px; padding: 0; border-radius: 99px;
+  -gtk-icon-size: 10px; color: transparent; box-shadow: none;
+}
+windowcontrols > button.close > image { background: #ff5f57; }
+windowcontrols > button.minimize > image { background: #febc2e; }
+windowcontrols > button.maximize > image { background: #28c840; }
+windowcontrols:hover > button > image { color: rgb(0 0 0 / 65%); }
+windowcontrols:backdrop:not(:hover) > button > image { background: #4a4f58; }

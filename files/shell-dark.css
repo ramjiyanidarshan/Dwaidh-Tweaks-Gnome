@@ -1,0 +1,82 @@
+/* macOS-style layer for the top bar, menus, dock and app drawer (dark mode).
+   gdm.css is Ubuntu's own copy of the dark shell style; this file adds to it. */
+@import url("resource:///org/gnome/shell/theme/gdm.css");
+
+/* Slim, see-through menu bar */
+#panel { background-color: rgba(15, 17, 21, 0.55); height: 26px; font-weight: 500; }
+#panel .panel-button { font-weight: 500; border-radius: 6px; border-width: 0; color: #f2f4f8; }
+#panel:overview { background-color: transparent; }
+
+/* Menus */
+.popup-menu-content, .candidate-popup-content {
+  background-color: rgba(30, 33, 40, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45);
+}
+.popup-menu-item { border-radius: 7px; }
+.popup-menu-item:hover, .popup-menu-item:selected { background-color: -st-accent-color; color: -st-accent-fg-color; }
+
+/* Control Centre and calendar */
+.quick-settings { border-radius: 22px; }
+.quick-toggle-menu, .message, .events-button, .world-clocks-button, .weather-button { background-color: #2b2f38; border-radius: 14px; }
+.datemenu-popover { border-radius: 20px; }
+
+/* Overview and app drawer */
+#overviewGroup { background-color: #12151b; }
+.search-entry { border-radius: 10px; background-color: rgba(255, 255, 255, 0.10); }
+
+/* Dock */
+#dashtodockContainer.bottom #dash .dash-background { border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.14); }
+.app-folder-dialog { border-radius: 32px; background-color: #1c2027; }
+.overview-tile.app-folder { background-color: rgba(255, 255, 255, 0.08); border-radius: 20px; }
+.overview-tile.app-folder:hover { background-color: rgba(255, 255, 255, 0.14); }
+
+/* Plain calendar days; only today is filled */
+.calendar .calendar-day, .calendar .calendar-day-heading { background-color: transparent; }
+
+/* ---- Control Centre (panel on the right of the top bar) ---- */
+.quick-settings { padding: 14px; border-radius: 26px; background-color: rgba(28, 31, 38, 0.97); }
+.quick-settings-grid { spacing-rows: 10px; spacing-columns: 10px; }
+
+/* Tiles stay dark; the round icon lights up when something is on */
+.quick-toggle, .quick-toggle-has-menu { min-height: 56px; border-radius: 18px; }
+.quick-toggle.button, .quick-toggle.button:checked, .quick-toggle.button:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button, .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: rgba(255, 255, 255, 0.08); color: #f2f4f8;
+}
+.quick-toggle.button:hover, .quick-toggle.button:checked:hover, .quick-toggle.button:active, .quick-toggle.button:checked:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: rgba(255, 255, 255, 0.14); color: #f2f4f8;
+}
+.quick-toggle:ltr > StBoxLayout { padding-left: 10px; spacing: 10px; }
+.quick-toggle .quick-toggle-icon { icon-size: 16px; padding: 9px; border-radius: 99px; background-color: rgba(255, 255, 255, 0.14); color: #f2f4f8; }
+.quick-toggle:checked .quick-toggle-icon { background-color: -st-accent-color; color: -st-accent-fg-color; }
+.quick-toggle .quick-toggle-title { font-weight: 600; }
+.quick-toggle .quick-toggle-subtitle { font-size: 0.85em; color: rgba(242, 244, 248, 0.65); }
+.quick-toggle-has-menu .quick-toggle:ltr { border-radius: 18px 0 0 18px; }
+.quick-toggle-has-menu .quick-toggle:ltr:last-child { border-radius: 18px; }
+.quick-toggle-has-menu .quick-toggle-menu-button:ltr { border-radius: 0 18px 18px 0; }
+.quick-toggle-has-menu .quick-toggle-separator, .quick-toggle-has-menu:checked .quick-toggle-separator { background-color: transparent; width: 0; }
+.quick-toggle-menu { border-radius: 18px; }
+
+/* Thick volume and brightness sliders */
+.quick-slider { background-color: rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 6px 8px; }
+.quick-slider .slider {
+  -barlevel-height: 20px;
+  -slider-handle-radius: 10px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.14);
+  -barlevel-active-background-color: #e9ecf2;
+  color: #ffffff;
+}
+
+/* Battery, screenshot, settings, lock and power buttons */
+.quick-settings-system-item .icon-button { background-color: rgba(255, 255, 255, 0.10); border-radius: 99px; }
+.quick-settings-system-item .icon-button:hover { background-color: rgba(255, 255, 255, 0.18); }
+.quick-settings-system-item .power-item, .quick-settings-system-item .power-item:insensitive { min-height: 0; background-color: transparent; }
+.quick-settings-system-item .power-item .quick-toggle-icon { padding: 0; background-color: transparent; }
+.quick-toggle, .quick-toggle-has-menu { min-width: 13.6em; max-width: 13.6em; }
+.quick-toggle-has-menu .quick-toggle { min-width: 0; max-width: 13.6em; }
+.quick-settings-system-item .power-item { min-width: 0; }
+.quick-toggle-menu, .quick-toggle-menu:hover, .quick-toggle-menu:insensitive { background-color: #2b2f38; }
+.quick-toggle-menu .header .icon.active { background-color: -st-accent-color; color: -st-accent-fg-color; }

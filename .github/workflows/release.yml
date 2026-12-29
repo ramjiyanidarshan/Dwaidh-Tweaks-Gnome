@@ -1,0 +1,31 @@
+# Publishes a release when a tag such as v1.2.3 is pushed.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Pack and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          V="$(cat VERSION)"
+          [ "v$V" = "$TAG" ] || { echo "The tag is $TAG but VERSION says $V."; exit 1; }
+          awk -v v="## $V" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "CHANGELOG.md has no section for $V."; exit 1; }
+          scripts/build-release.sh
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Dwaidh Tweaks $V" --notes-file notes.md dist/*.tar.gz dist/SHA256SUMS

@@ -1,0 +1,65 @@
+.macdock-bg { background-color: rgba(42, 46, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; }
+.macdock-dot { background-color: #f2f4f8; border-radius: 99px; }
+.macdock-separator { background-color: rgba(255, 255, 255, 0.25); }
+.macdock-label { background-color: rgba(30, 33, 40, 0.97); color: #f2f4f8; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 4px 11px; }
+.macdock-popup { background-color: rgba(30, 33, 40, 0.98); color: #f2f4f8; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 10px; spacing: 10px; box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.45); }
+.macdock-windows { spacing: 8px; }
+.macdock-window { border-radius: 10px; padding: 8px; }
+.macdock-window:hover, .macdock-row:hover, .macdock-row:checked { background-color: rgba(255, 255, 255, 0.12); }
+.macdock-window-box { spacing: 6px; }
+.macdock-title { font-size: 0.9em; }
+.macdock-files { spacing: 10px; }
+.macdock-places { spacing: 2px; width: 150px; }
+.macdock-contents { spacing: 2px; width: 270px; border-left: 1px solid rgba(255, 255, 255, 0.10); padding-left: 10px; }
+.macdock-row { border-radius: 7px; padding: 5px 8px; }
+.macdock-row-box { spacing: 8px; }
+.macdock-note { color: rgba(242, 244, 248, 0.6); padding: 6px 8px; font-size: 0.9em; }
+.macdock-detail { color: rgba(242, 244, 248, 0.55); font-size: 0.85em; }
+.macdock-trash { width: 320px; spacing: 6px; }
+.macdock-trash-list { spacing: 2px; }
+.macdock-heading { font-weight: 700; padding: 2px 8px; }
+.macdock-button { background-color: rgba(255, 255, 255, 0.10); border-radius: 9px; padding: 7px; margin-top: 6px; }
+.macdock-button:hover { background-color: rgba(255, 255, 255, 0.18); }
+
+/* Glass notifications and dialogs. The blur itself is drawn by glass.js. */
+.macdock-glass.notification-banner { background-color: transparent; border: none; border-radius: 22px; padding: 9px 10px; margin: 10px 12px; width: 25em; box-shadow: 0 6px 22px 0 rgba(0, 0, 0, 0.22); }
+.macdock-glass.notification-banner:hover, .macdock-glass.notification-banner:active, .macdock-glass.notification-banner:focus { background-color: rgba(255, 255, 255, 0.10); }
+.macdock-glass .message-header, .macdock-glass .message-header .event-time { color: rgba(20, 22, 28, 0.74) !important; font-size: 0.93em; }
+.macdock-glass .message-title, .macdock-glass .message-body { color: #14161c; }
+.macdock-glass .message-icon { border-radius: 10px; }
+.macdock-glass .notification-button { border-radius: 99px; padding: 7px 14px; color: #14161c; background-color: rgba(20, 22, 28, 0.10); }
+.macdock-glass .notification-button:hover { background-color: rgba(20, 22, 28, 0.17); }
+.macdock-glass .message-close-button { color: #14161c; background-color: rgba(20, 22, 28, 0.10) !important; }
+
+.macdock-glass.modal-dialog { background-color: transparent; border: none; border-radius: 28px; padding: 22px; color: #14161c; box-shadow: 0 14px 46px 0 rgba(0, 0, 0, 0.32); }
+.macdock-glass.modal-dialog .modal-dialog-button { border-radius: 99px !important; padding: 9px 18px !important; color: #14161c; background-color: rgba(20, 22, 28, 0.10); }
+.macdock-glass.modal-dialog .modal-dialog-button:hover { background-color: rgba(20, 22, 28, 0.17); }
+.macdock-glass.modal-dialog .modal-dialog-button:default { color: -st-accent-fg-color; background-color: -st-accent-color; }
+.macdock-glass.modal-dialog .modal-dialog-button:default:hover { background-color: st-lighten(-st-accent-color, 6%); }
+.macdock-glass.modal-dialog StEntry { border-radius: 10px; background-color: rgba(255, 255, 255, 0.45); }
+.macdock-glass.osd-window { background-color: transparent; border: none; border-radius: 24px; color: #14161c; box-shadow: 0 6px 22px 0 rgba(0, 0, 0, 0.22); }
+
+.macdock-glass-dark .message-header, .macdock-glass-dark .message-header .event-time { color: rgba(244, 246, 250, 0.68) !important; }
+.macdock-glass-dark .message-title, .macdock-glass-dark .message-body { color: #f4f6fa; }
+.macdock-glass-dark .notification-button, .macdock-glass-dark .message-close-button { color: #f4f6fa !important; background-color: rgba(255, 255, 255, 0.15) !important; }
+.macdock-glass-dark .notification-button:hover { background-color: rgba(255, 255, 255, 0.24) !important; }
+.macdock-glass-dark.modal-dialog, .macdock-glass-dark.osd-window { color: #f4f6fa; }
+.macdock-glass-dark.modal-dialog .modal-dialog-button { color: #f4f6fa; background-color: rgba(255, 255, 255, 0.15); }
+.macdock-glass-dark.modal-dialog .modal-dialog-button:hover { background-color: rgba(255, 255, 255, 0.24); }
+.macdock-glass-dark.modal-dialog .modal-dialog-button:default { color: -st-accent-fg-color; background-color: -st-accent-color; }
+.macdock-glass-dark.modal-dialog StEntry { background-color: rgba(0, 0, 0, 0.28); }
+
+/* See-through top bar. The background is set by clearbar.js. */
+#panel.macdock-bar { box-shadow: none !important; }
+#panel.macdock-bar:overview { background-color: transparent !important; }
+#panel.macdock-bar .panel-button, #panel.macdock-bar .panel-button.clock-display, #panel.macdock-bar .panel-button .clock { color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.40); }
+#panel.macdock-bar .system-status-icon { color: #ffffff !important; icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.40); }
+#panel.macdock-bar .workspace-dot { background-color: #ffffff !important; }
+#panel.macdock-bar-black .panel-button, #panel.macdock-bar-black .panel-button.clock-display, #panel.macdock-bar-black .panel-button .clock { color: #101216; text-shadow: 0 1px 3px rgba(255, 255, 255, 0.45); }
+#panel.macdock-bar-black .system-status-icon { color: #101216 !important; icon-shadow: 0 1px 3px rgba(255, 255, 255, 0.45); }
+#panel.macdock-bar-black .workspace-dot { background-color: #101216 !important; }
+#panel.macdock-bar-black .panel-button:hover, #panel.macdock-bar-black .panel-button.clock-display:hover .clock { box-shadow: inset 0 0 0 100px rgba(16, 18, 22, 0.12); }
+/* The overview is always dark. */
+#panel.macdock-bar-black:overview .panel-button, #panel.macdock-bar-black:overview .panel-button.clock-display, #panel.macdock-bar-black:overview .panel-button .clock { color: #ffffff; text-shadow: none; }
+#panel.macdock-bar-black:overview .system-status-icon { color: #ffffff !important; icon-shadow: none; }
+#panel.macdock-bar-black:overview .workspace-dot { background-color: #ffffff !important; }

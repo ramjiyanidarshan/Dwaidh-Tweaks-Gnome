@@ -1,0 +1,9 @@
+{
+  "uuid": "macdock@local",
+  "name": "Dwaidh Tweaks",
+  "description": "Dock effects, desktop widgets, a clear top bar, glass notifications and rounded windows. Part of Dwaidh Tweaks Gnome; adjust it in the Desktop Tweaks app.",
+  "url": "https://github.com/ramjiyanidarshan/Dwaidh-Tweaks-Gnome",
+  "shell-version": [
+    "51"
+  ]
+}

@@ -1,0 +1,9 @@
+/* Glass message boxes for GTK 3 apps. Written by Desktop Tweaks; empty while glass is off. */
+messagedialog.background { background-color: alpha(@theme_bg_color, @ALPHA@); color: @theme_fg_color; }
+messagedialog.background .titlebar:not(.background) { background-color: alpha(@theme_bg_color, @ALPHA@); background-image: none; border-color: transparent; box-shadow: none; }
+messagedialog.background box, messagedialog.background .dialog-action-area { background-color: transparent; background-image: none; border-color: transparent; box-shadow: none; }
+messagedialog.background .dialog-action-area button { margin: 0 6px 10px; border: none; border-radius: 99px; color: @theme_fg_color; background-color: alpha(@theme_fg_color, 0.10); background-image: none; box-shadow: none; }
+messagedialog.background .dialog-action-area button:hover { background-color: alpha(@theme_fg_color, 0.18); }
+messagedialog.background decoration { border-radius: 18px; }
+messagedialog.background.csd { border-radius: 0 0 18px 18px; }
+messagedialog.background.csd .titlebar:not(.background) { border-radius: 18px 18px 0 0; }

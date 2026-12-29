@@ -1,0 +1,55 @@
+/* Finder-style Files (Nautilus). Every rule is limited to the Files window. */
+
+/* Toolbar: no boxes, folder name in bold */
+window.view headerbar { min-height: 50px; }
+window.view .sidebar-pane headerbar windowtitle { opacity: 0; }
+.nautilus-pathbar { background: none; box-shadow: none; }
+.nautilus-path-button { border-radius: 6px; padding-left: 5px; padding-right: 5px; }
+.nautilus-path-button:not(.current-dir) label, .nautilus-path-button:not(.current-dir) image { opacity: 0.55; }
+.nautilus-path-button.current-dir label { font-weight: 800; font-size: 1.08em; }
+
+/* Sidebar: compact rows, coloured icons, soft grey selection */
+window.view .sidebar-pane .navigation-sidebar { padding: 2px 8px; }
+window.view .sidebar-pane .navigation-sidebar > row {
+  min-height: 28px; padding: 0 6px; margin: 0 0 1px; border-radius: 6px;
+}
+window.view .sidebar-pane .navigation-sidebar > row image { color: @accent_color; -gtk-icon-size: 16px; }
+window.view .sidebar-pane .navigation-sidebar > row:selected { background-color: color-mix(in srgb, currentColor 14%, transparent); }
+
+/* List: tight rows, solid highlight */
+.nautilus-list-view columnview { padding-left: 10px; padding-right: 10px; }
+.nautilus-list-view columnview > header > button { min-height: 24px; padding-top: 0; padding-bottom: 0; }
+.nautilus-list-view columnview > header > button label { font-size: 0.88em; font-weight: 600; }
+.nautilus-list-view columnview > header { border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.nautilus-list-view columnview > listview, .nautilus-list-view.compact columnview > listview {
+  border-spacing: 0; padding-top: 6px; margin-left: -10px; margin-right: -10px;
+}
+.nautilus-list-view columnview > listview > row { margin-left: 10px; margin-right: 10px; border-radius: 6px; }
+.nautilus-list-view .nautilus-view-cell { padding-top: 2px; padding-bottom: 2px; }
+.nautilus-list-view button.star { min-height: 22px; min-width: 22px; padding: 0; margin-top: 0; margin-bottom: 0; }
+.nautilus-list-view columnview > listview > row:not(:selected):not(:hover) button.star:not(.starred) { opacity: 0; }
+.nautilus-list-view columnview > listview > row:selected { background-color: @accent_bg_color; color: @accent_fg_color; }
+.nautilus-list-view columnview > listview > row:selected .dim-label { color: inherit; opacity: 0.85; }
+.nautilus-list-view columnview > listview > row:selected:backdrop {
+  background-color: color-mix(in srgb, @view_fg_color 16%, transparent); color: @view_fg_color;
+}
+
+/* Thumbnails keep their own frame, so mark them with an outline instead. */
+.nautilus-grid-view gridview > child:selected .file-thumbnail { outline: 3px solid color-mix(in srgb, currentColor 30%, transparent); outline-offset: 2px; border-radius: 4px; }
+
+/* Icons: grey behind the icon, coloured pill behind the name */
+.nautilus-grid-view gridview > child:selected, .nautilus-grid-view gridview > child:selected:hover,
+.nautilus-grid-view gridview > child.activatable:hover { background: none; }
+/* Never add padding here: Files re-measures every icon that outgrows its slot. */
+.nautilus-grid-view .nautilus-image:not(.file-thumbnail) { border-radius: 4px; }
+.nautilus-grid-view gridview > child:selected .nautilus-image:not(.file-thumbnail) {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 14%, transparent);
+}
+.nautilus-grid-view .icon-ui-labels-box > label:first-child { padding: 1px 7px; border-radius: 5px; }
+.nautilus-grid-view gridview > child:selected .icon-ui-labels-box > label:first-child {
+  background-color: @accent_bg_color; color: @accent_fg_color;
+}
+.nautilus-grid-view gridview > child:selected:backdrop .icon-ui-labels-box > label:first-child {
+  background-color: color-mix(in srgb, @view_fg_color 16%, transparent); color: @view_fg_color;
+}

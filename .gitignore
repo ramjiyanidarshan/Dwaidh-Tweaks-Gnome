@@ -1,0 +1,7 @@
+# Your own old settings, from versions before 1.0. Never publish these.
+/backup/
+/dist/
+/*-preview.png
+/preview.png
+__pycache__/
+*.swp

@@ -1,0 +1,11 @@
+/* Dark minimal: older GTK 3 apps. Used on top of Yaru-blue-dark. */
+.background { background-color: #0f1115; color: #e4e7ec; }
+headerbar, .titlebar:not(.background) {
+  background-color: #0f1115;
+  background-image: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+.view:not(:selected), textview text:not(selection), iconview:not(:selected) { background-color: #0b0d10; }
+.sidebar, placessidebar { background-color: #13161b; }
+menu, .menu, popover.background { background-color: #1a1f26; }

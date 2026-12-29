@@ -1,0 +1,15 @@
+{
+  "magnify": true, "zoom": 43, "reach": 80,
+  "previews": true, "filesPopup": true, "trashPopup": true, "popupDelay": 330,
+  "corners": true, "radius": 18, "roundMaximized": true,
+  "showTime": true, "showClock": true, "showCalendar": true,
+  "showPlayer": true, "showEqualizer": true, "showWeather": true,
+  "showCpu": true, "showMemory": true, "showGraphics": true, "showBluetooth": true,
+  "weatherCity": "", "weatherUnits": "metric", "weatherStamp": 0,
+  "lockWidgets": false, "layoutStamp": 0,
+  "widgetScale": 84, "widgetsRight": false,
+  "clockRight": true,
+  "barClear": true, "barTint": 0,
+  "glass": true, "glassBlur": 14, "glassTint": 20,
+  "autoUpdate": true
+}

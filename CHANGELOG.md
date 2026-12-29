@@ -1,6 +1,6 @@
 # Changes
 
-## Next release
+## 1.1.0
 
 - Mac-style lock screen: a large clock, your desktop wallpaper, and a small picture and password box
 - The same look for the login screen, which you see when the computer starts. This is optional and needs `sudo`

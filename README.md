@@ -12,6 +12,7 @@ It uses its own code only. There are no themes or extensions to download from el
 ## What you get
 
 - **Dock:** icons grow under the pointer. Rest on an icon to see its windows, browse your folders or look in the Trash
+- **Apps panel:** a floating sheet of glass with a search box, kinds of apps and suggestions. Open it from the dock or with Super+A
 - **Widgets:** clock, calendar, weather, now playing with an equalizer, CPU, memory, graphics and Bluetooth batteries.
   Drag them anywhere; their colours follow the wallpaper
 - **Top bar:** see-through, with text that turns light or dark to suit the wallpaper
@@ -53,7 +54,7 @@ Everything is for your user only, except the login screen, which is off until yo
 | Place | What goes there |
 |---|---|
 | `~/.local/share/dwaidh-tweaks` | The program |
-| `~/.local/share/gnome-shell/extensions/macdock@local` | The dock, widgets, top bar, glass and corners |
+| `~/.local/share/gnome-shell/extensions/macdock@local` | The dock, apps panel, widgets, top bar, glass and corners |
 | `~/.local/share/gnome-shell/extensions/maclock@local` | The lock screen |
 | `~/.config/gtk-3.0` and `~/.config/gtk-4.0` | Styles for apps. **This replaces your own `gtk.css`**, if you have one |
 | `~/.config/systemd/user` | The daily update check, and the style for menus |

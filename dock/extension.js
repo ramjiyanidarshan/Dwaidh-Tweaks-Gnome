@@ -13,6 +13,7 @@ import {DesktopWidgets} from './widgets.js';
 import {MenuBar} from './menubar.js';
 import {ClearBar} from './clearbar.js';
 import {GlassPanels} from './glass.js';
+import {Launcher} from './launcher.js';
 import {Gtk3Colours} from './gtk3.js';
 import {cfg, ConfigWatcher} from './config.js';
 
@@ -544,6 +545,7 @@ class DockEffect {
             return;
         this._gone = true;
         this._stop();
+        this.apps?.destroy();
         if (this._dock) {
             this._dock._box.disconnect(this._hoverId);
             this._dock.disconnect(this._destroyId);
@@ -553,6 +555,21 @@ class DockEffect {
         this._label.destroy();
         this._clock.destroy();
         this.onGone?.();
+    }
+}
+
+// Lets the apps button of a dock open our own panel instead of Ubuntu's app screen.
+class AppsButton {
+    constructor(dock, open) {
+        this._button = dock.dash.showAppsButton;
+        this._button.toggle_mode = false;
+        this._button.connectObject('clicked', (_, which) => which === Clutter.BUTTON_SECONDARY || open(), 'destroy', () => (this._button = null), this);
+    }
+
+    destroy() {
+        this._button?.disconnectObject(this);
+        if (this._button)
+            this._button.toggle_mode = true;
     }
 }
 
@@ -577,6 +594,15 @@ export default class MacDock extends Extension {
             this._corners?.destroy();
             this._corners = null;
         }
+
+        if (cfg.launcher) {
+            this._launcher ??= new Launcher();
+            this._launcher.refresh();
+        } else {
+            this._launcher?.destroy();
+            this._launcher = null;
+        }
+        this._hookButtons();
 
         const shown = Object.keys(cfg).filter(key => key.startsWith('show'));
         const look = JSON.stringify([...shown, 'widgetScale', 'widgetsRight', 'layoutStamp',
@@ -611,6 +637,15 @@ export default class MacDock extends Extension {
         }
     }
 
+    _hookButtons() {
+        for (const [dock, effect] of this._effects) {
+            if (this._launcher && !effect.apps)
+                effect.apps = new AppsButton(dock, () => this._launcher?.toggle());
+            else if (!this._launcher && effect.apps)
+                effect.apps = effect.apps.destroy();
+        }
+    }
+
     _queueScan() {
         this._scanId ||= GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
             this._scanId = 0;
@@ -621,6 +656,7 @@ export default class MacDock extends Extension {
                 effect.onGone = () => this._effects?.delete(dock);
                 this._effects.set(dock, effect);
             }
+            this._hookButtons();
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -633,12 +669,13 @@ export default class MacDock extends Extension {
         this._scanId = 0;
         for (const effect of [...this._effects.values()])
             effect.destroy();
+        this._launcher?.destroy();
         this._corners?.destroy();
         this._widgets?.destroy();
         this._menuBar?.destroy();
         this._glass?.destroy();
         this._gtk3.destroy();
         this._bar?.destroy();
-        this._bar = this._gtk3 = this._config = this._glass = this._effects = this._icon = this._corners = this._widgets = this._menuBar = this._look = null;
+        this._bar = this._gtk3 = this._config = this._glass = this._effects = this._icon = this._corners = this._widgets = this._menuBar = this._launcher = this._look = null;
     }
 }

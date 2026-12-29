@@ -12,7 +12,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {cfg} from './config.js';
 
 const DIALOGS = [Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG];
-const RADIUS = {note: 22, dialog: 28, osd: 24, window: 18};
+const RADIUS = {note: 22, dialog: 28, osd: 24, window: 18, apps: 30};
 const LIGHT = [0.965, 0.965, 0.976], DARK = [0.11, 0.122, 0.149];
 
 // Rounds the glass, lifts its colours and adds the tint and a bright rim.
@@ -43,7 +43,7 @@ class MacdockGlassEffect extends Clutter.ShaderEffect {
 
 const isDark = () => St.Settings.get().color_scheme === St.SystemColorScheme.PREFER_DARK;
 
-class Glass {
+export class Glass {
     // "win" is set for app windows, which are drawn from the windows below them.
     constructor(kind, parent, target, win = null) {
         this.kind = kind;
@@ -89,14 +89,15 @@ class Glass {
 
     update() {
         const dark = isDark();
-        this._blur.radius = cfg.glassBlur * St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        const large = this.kind === 'apps'; // many small names on it, so it needs to be calmer
+        this._blur.radius = Math.max(cfg.glassBlur, large ? 36 : 0) * St.ThemeContext.get_for_stage(global.stage).scale_factor;
         if (this._target) {
             this._target.add_style_class_name('macdock-glass');
             this._target[dark ? 'add_style_class_name' : 'remove_style_class_name']('macdock-glass-dark');
         }
         // Dark text needs a milkier glass than light text does.
         // An app paints its own tint, so its text and glass always match.
-        this._tint = [...dark ? DARK : LIGHT, this._win ? 0 : Math.min(95, cfg.glassTint + (dark ? 0 : 18)) / 100];
+        this._tint = [...dark ? DARK : LIGHT, this._win ? 0 : Math.min(95, Math.max(cfg.glassTint, large ? 62 : 0) + (dark ? 0 : 18)) / 100];
         this._rim = this._win ? 0 : dark ? 0.28 : 0.6;
         if (this._win)
             this.restack();

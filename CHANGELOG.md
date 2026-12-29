@@ -1,5 +1,12 @@
 # Changes
 
+## Next release
+
+- A floating apps panel in place of Ubuntu's full-screen apps: a sheet of glass over your desktop with a search box,
+  kinds of apps, suggestions and every app. Open it from the apps button in the dock or with Super+A.
+  The Super key alone still shows your open windows
+- An Apps Panel page in Desktop Tweaks, to change the icon size or go back to Ubuntu's own
+
 ## 1.1.2
 
 - The top bar stays clear after you open and close the app overview

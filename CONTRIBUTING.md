@@ -16,6 +16,7 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | `app/update.py` | Finds, checks and installs releases |
 | `app/glass.py` | Writes the glass styles for apps |
 | `dock/extension.js` | Starts and stops each part; dock magnification and popups |
+| `dock/launcher.js` | The apps panel |
 | `dock/widgets.js`, `dock/widget-*.js` | The desktop widgets |
 | `dock/clearbar.js`, `dock/menubar.js` | Top bar and clock |
 | `dock/glass.js`, `dock/corners.js` | Glass and rounded windows |
@@ -32,6 +33,7 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | `tests/install.sh DIR` | Install, update and uninstall in a throwaway home | Ubuntu 26.10 |
 | `tests/both.sh DIR system.js` | System and Bluetooth widgets | GNOME Shell 51 |
 | `tests/both.sh DIR dock.js` | Folder popups in the dock | GNOME Shell 51 |
+| `tests/both.sh DIR launcher.js`, `launcher2.js` | The apps panel | GNOME Shell 51 |
 | `tests/both.sh DIR bar.js` | The top bar on light and dark wallpapers | GNOME Shell 51 |
 | `tests/glass.sh DIR` | Glass | GNOME Shell 51 |
 | `tests/lock.sh DIR` | The lock and login screens, with a made-up login service and password | GNOME Shell 51 |

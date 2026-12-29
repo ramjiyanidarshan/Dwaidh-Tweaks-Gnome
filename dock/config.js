@@ -5,7 +5,7 @@ import GLib from 'gi://GLib';
 
 export const cfg = {};
 
-const LIMITS = {zoom: [10, 150], reach: [80, 320], popupDelay: [100, 1500], radius: [4, 32], widgetScale: [70, 160], barTint: [0, 90], glassBlur: [5, 60], glassTint: [20, 95]};
+const LIMITS = {launcherIcon: [40, 96], zoom: [10, 150], reach: [80, 320], popupDelay: [100, 1500], radius: [4, 32], widgetScale: [70, 160], barTint: [0, 90], glassBlur: [5, 60], glassTint: [20, 95]};
 
 export class ConfigWatcher {
     constructor(dir, changed) {

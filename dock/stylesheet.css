@@ -63,3 +63,39 @@
 #panel.macdock-bar-black:overview .panel-button, #panel.macdock-bar-black:overview .panel-button.clock-display, #panel.macdock-bar-black:overview .panel-button .clock { color: #ffffff; text-shadow: none; }
 #panel.macdock-bar-black:overview .system-status-icon { color: #ffffff !important; icon-shadow: none; }
 #panel.macdock-bar-black:overview .workspace-dot { background-color: #ffffff !important; }
+
+/* The apps panel: launcher.js. Light colours first, then dark. */
+.macdock-apps { border-radius: 30px; padding: 26px; spacing: 14px; color: #14161c; background-color: rgba(240, 241, 245, 0.97); }
+.macdock-apps-shadow { border-radius: 30px; background-color: #1c1f26; box-shadow: 0 16px 60px 0 rgba(0, 0, 0, 0.42); }
+.macdock-apps.macdock-glass { background-color: transparent; }
+.macdock-apps StEntry.macdock-apps-search { height: 46px; padding: 0 18px; border: none; border-radius: 23px; font-size: 17px; color: #14161c; caret-color: #14161c; background-color: rgba(255, 255, 255, 0.42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.macdock-apps StEntry.macdock-apps-search StIcon { icon-size: 18px; padding: 0 8px 0 0; color: rgba(20, 22, 28, 0.65); }
+.macdock-apps StEntry.macdock-apps-search StLabel.hint-text { color: rgba(20, 22, 28, 0.55); }
+.macdock-apps-kinds { spacing: 8px; }
+.macdock-apps-kind { border-radius: 17px; padding: 6px 16px; font-size: 14px; color: #14161c; background-color: rgba(20, 22, 28, 0.08); }
+.macdock-apps-kind:hover { background-color: rgba(20, 22, 28, 0.15); }
+.macdock-apps-kind:checked { color: #f4f6fa; background-color: rgba(20, 22, 28, 0.82); }
+.macdock-apps-list { spacing: 6px; }
+.macdock-apps-heading { font-size: 13px; padding: 2px 10px; color: rgba(20, 22, 28, 0.75); }
+.macdock-apps-line { height: 1px; margin: 6px 10px; background-color: rgba(20, 22, 28, 0.14); }
+.macdock-app { border-radius: 18px; padding: 11px 4px; }
+.macdock-app:selected { background-color: rgba(20, 22, 28, 0.12); }
+.macdock-app:active { background-color: rgba(20, 22, 28, 0.2); }
+.macdock-app-box { spacing: 8px; }
+.macdock-app-name { font-size: 13px; text-align: center; }
+.macdock-app-dot { width: 4px; height: 4px; border-radius: 2px; background-color: #14161c; }
+.macdock-apps-more { border-radius: 12px; padding: 10px 14px; font-size: 14px; color: #14161c; }
+.macdock-apps-more:selected, .macdock-apps-more:hover { background-color: rgba(20, 22, 28, 0.12); }
+.macdock-apps-dark { color: #f4f6fa; background-color: rgba(28, 31, 38, 0.97); }
+.macdock-apps-dark StEntry.macdock-apps-search { color: #f4f6fa; caret-color: #f4f6fa; background-color: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.macdock-apps-dark StEntry.macdock-apps-search StIcon { color: rgba(244, 246, 250, 0.75); }
+.macdock-apps-dark StEntry.macdock-apps-search StLabel.hint-text { color: rgba(244, 246, 250, 0.62); }
+.macdock-apps-dark .macdock-apps-kind { color: #f4f6fa; background-color: rgba(255, 255, 255, 0.12); }
+.macdock-apps-dark .macdock-apps-kind:hover { background-color: rgba(255, 255, 255, 0.2); }
+.macdock-apps-dark .macdock-apps-kind:checked { color: #14161c; background-color: rgba(255, 255, 255, 0.88); }
+.macdock-apps-dark .macdock-apps-heading { color: rgba(244, 246, 250, 0.66); }
+.macdock-apps-dark .macdock-apps-line { background-color: rgba(255, 255, 255, 0.16); }
+.macdock-apps-dark .macdock-app:selected, .macdock-apps-dark .macdock-apps-more:selected, .macdock-apps-dark .macdock-apps-more:hover { background-color: rgba(255, 255, 255, 0.17); }
+.macdock-apps-dark .macdock-app:active { background-color: rgba(255, 255, 255, 0.26); }
+.macdock-apps-dark .macdock-app-dot { background-color: #f4f6fa; }
+.macdock-apps-dark .macdock-apps-more { color: #f4f6fa; }

@@ -26,6 +26,15 @@ back into it. Close Desktop Tweaks before you edit the file, because the app wri
 | `trashPopup` | `true` | | Shows deleted items when resting on the Trash |
 | `popupDelay` | `330` | 100–1500 | How long to rest before these open, in milliseconds |
 
+## Apps panel
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `launcher` | `true` | | The apps button and Super+A open the floating panel. Off uses Ubuntu's full-screen apps |
+| `launcherIcon` | `64` | 40–96 | Size of the app icons, in pixels |
+
+The panel's glass follows `glass`, `glassBlur` and `glassTint`, but stays blurred and tinted enough to read.
+
 ## Windows
 
 | Setting | Default | Range | What it does |

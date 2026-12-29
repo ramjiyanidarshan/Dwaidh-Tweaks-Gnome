@@ -1,6 +1,7 @@
 {
   "magnify": true, "zoom": 43, "reach": 80,
   "previews": true, "filesPopup": true, "trashPopup": true, "popupDelay": 330,
+  "launcher": true, "launcherIcon": 64,
   "corners": true, "radius": 18, "roundMaximized": true,
   "showTime": true, "showClock": true, "showCalendar": true,
   "showPlayer": true, "showEqualizer": true, "showWeather": true,

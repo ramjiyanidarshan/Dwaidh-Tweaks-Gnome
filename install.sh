@@ -44,7 +44,7 @@ fi
 if [ "$SRC" != "$P" ]; then
   rm -rf "${P:?}.new"
   mkdir -p "$P.new"
-  cp -r "$SRC"/{app,dock,files,scripts,install.sh,uninstall.sh,VERSION,LICENSE,NOTICE} "$P.new/"
+  cp -r "$SRC"/{app,dock,lock,files,scripts,install.sh,uninstall.sh,VERSION,LICENSE,NOTICE} "$P.new/"
   rm -rf "${P:?}"
   mv "$P.new" "$P"
 fi

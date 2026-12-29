@@ -1,5 +1,11 @@
 # Changes
 
+## Next release
+
+- Mac-style lock screen: a large clock, your desktop wallpaper, and a small picture and password box
+- The same look for the login screen, which you see when the computer starts. This is optional and needs `sudo`
+- A Lock Screen page in Desktop Tweaks
+
 ## 1.0.0
 
 The first release, for Ubuntu 26.10 with GNOME 51:

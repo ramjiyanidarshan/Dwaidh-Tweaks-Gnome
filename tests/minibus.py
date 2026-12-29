@@ -1,5 +1,5 @@
 """Small isolated D-Bus for the hidden test desktop: passes messages between test programs only."""
-import itertools, os, socket, struct, sys, threading
+import itertools, os, queue, socket, struct, sys, threading
 from gi.repository import Gio, GLib
 path = sys.argv[1]
 if os.path.exists(path): os.unlink(path)
@@ -18,9 +18,14 @@ def owner_changed(n, old, new):
         m.set_body(V('(sss)', n, old, new)); m.set_sender(BUS); m.set_serial(next(ser)); deliver(raw, bytes(m.to_blob(CAP)))
 
 def client(c):
-    f = c.makefile('rb'); me = f':1.{next(ids)}'; ser = itertools.count(1); lock = threading.Lock()
-    def raw(b):
-        with lock: c.sendall(b)
+    f = c.makefile('rb'); me = f':1.{next(ids)}'; ser = itertools.count(1)
+    # Each program has its own queue, so one that is slow to read cannot hold up the others.
+    out = queue.SimpleQueue(); raw = out.put
+    def write():
+        try:
+            while (b := out.get()) is not None: c.sendall(b)
+        except OSError: pass
+    threading.Thread(target=write, daemon=True).start()
     def send(m):
         m.set_sender(BUS); m.set_destination(me); m.set_serial(next(ser)); raw(bytes(m.to_blob(CAP)))
     try:
@@ -66,7 +71,7 @@ def client(c):
                 if after != me: owner_changed(after, '', me)
     except (OSError, GLib.Error) as x: print(me, x, flush=True)
     finally:
-        peers.pop(me, None)
+        peers.pop(me, None); out.put(None)
         for n in [n for n, o in list(names.items()) if o == me]: names.pop(n, None); owner_changed(n, me, '')
 
 while True:

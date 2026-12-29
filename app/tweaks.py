@@ -2,6 +2,7 @@
 """Desktop Tweaks: one place to adjust the desktop redesign. Changes apply live."""
 import json
 import os
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -21,6 +22,7 @@ DEFAULTS = json.loads((ROOT / "dock/defaults.json").read_text())
 STORE = Path(GLib.get_user_config_dir()) / "desktop-redesign/settings.json"
 POSITIONS = STORE.with_name("positions.json")
 EXTENSION = "macdock@local"
+LOGIN = ROOT / "scripts/login-screen.sh"
 NAUTILUS, NAVIGATOR = "org.gnome.Nautilus.desktop", "io.local.Navigator.desktop"
 # The weather key goes in the system keyring, never in a settings file.
 KEYRING = Secret.Schema.new("io.local.DesktopTweaks", Secret.SchemaFlags.NONE,
@@ -293,6 +295,20 @@ class Window(Adw.ApplicationWindow):
         g = self.group(p, "Status")
         self.gswitch(g, "Battery Percentage", "", IFACE, "show-battery-percentage")
 
+        p = self.add_page("Lock Screen", "system-lock-screen-symbolic")
+        g = self.group(p, "Lock Screen", "Ubuntu still checks your password. This only changes how it looks.")
+        self.switch(g, "Mac-Style Lock Screen", "Off uses Ubuntu's own", "lockScreen")
+        g = self.group(p, "Login Screen", "What you see when the computer starts. It belongs to the whole computer, "
+                                          "so Ubuntu asks for your password to change it.")
+        self.login = Adw.ActionRow(title="Mac-Style Login Screen")
+        self.login_on, self.login_off = Gtk.Button(valign=Gtk.Align.CENTER), Gtk.Button(label="Remove", valign=Gtk.Align.CENTER)
+        self.login_on.connect("clicked", lambda _: self.set_login("on"))
+        self.login_off.connect("clicked", lambda _: self.set_login("off"))
+        self.login.add_suffix(self.login_off)
+        self.login.add_suffix(self.login_on)
+        g.add(self.login)
+        self.show_login()
+
         p = self.add_page("Appearance", "applications-graphics-symbolic")
         g = self.group(p, "Style", "The redesigned colours are made for dark mode. Light mode uses Ubuntu's own look.")
         self.choice(g, "Mode", "", ["Dark", "Light"], int(iface.get_string("color-scheme") != "prefer-dark"), self.set_mode)
@@ -315,6 +331,32 @@ class Window(Adw.ApplicationWindow):
         row.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
         row.connect("activated", lambda _: Gtk.UriLauncher.new(f"https://github.com/{update.REPO}/releases").launch(self, None, None))
         g.add(row)
+
+    # ---- login screen --------------------------------------------------
+    def show_login(self, problem=None):
+        state = subprocess.run([str(LOGIN), "status"], capture_output=True, text=True, check=False).stdout.strip()
+        self.login.set_subtitle(problem or {"on": "Uses the wallpaper you had when you set it up",
+                                            "old": "A newer design is ready"}.get(state, "Uses Ubuntu's own"))
+        self.login_on.set_label({"on": "Use Current Wallpaper", "old": "Update"}.get(state, "Set Up"))
+        self.login_off.set_visible(state in ("on", "old"))
+        for button in (self.login_on, self.login_off):
+            button.set_sensitive(True)
+
+    def set_login(self, turn):
+        for button in (self.login_on, self.login_off):
+            button.set_sensitive(False)
+        self.login.set_subtitle("Working…")
+
+        def done(process, result):
+            _, out, _ = process.communicate_utf8_finish(result)
+            code = process.get_exit_status() if process.get_if_exited() else 1
+            # 126 and 127: you closed the password window, or it was not accepted
+            lines = (out or "").strip().splitlines()
+            self.show_login(None if code == 0 else "Nothing was changed" if code in (126, 127) else (lines or ["Something went wrong"])[-1])
+        try:
+            Gio.Subprocess.new(["pkexec", str(LOGIN), turn], Gio.SubprocessFlags.STDOUT_PIPE).communicate_utf8_async(None, None, done)
+        except GLib.Error as e:
+            self.show_login(e.message)
 
     # ---- updates -------------------------------------------------------
     def on_update(self):

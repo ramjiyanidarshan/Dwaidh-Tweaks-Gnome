@@ -19,6 +19,7 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | `dock/widgets.js`, `dock/widget-*.js` | The desktop widgets |
 | `dock/clearbar.js`, `dock/menubar.js` | Top bar and clock |
 | `dock/glass.js`, `dock/corners.js` | Glass and rounded windows |
+| `lock/` | The lock screen, and the login screen that `scripts/login-screen.sh` sets up |
 | `dock/defaults.json` | Every setting and its default |
 | `files/` | Styles, wallpaper, terminal colours and widget places |
 | `scripts/` | Parts of the installer, each usable alone |
@@ -32,6 +33,8 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | `tests/both.sh DIR system.js` | System and Bluetooth widgets | GNOME Shell 51 |
 | `tests/both.sh DIR bar.js` | The top bar on light and dark wallpapers | GNOME Shell 51 |
 | `tests/glass.sh DIR` | Glass | GNOME Shell 51 |
+| `tests/lock.sh DIR` | The lock and login screens, with a made-up login service and password | GNOME Shell 51 |
+| `tests/login-install.sh DIR` | Setting up and removing the login screen, on copies of the system folders | Ubuntu 26.10, `bwrap` |
 | `tests/look.sh INSTALL_DIR DIR` | A fresh install, with pictures | A `DIR` from `tests/install.sh` |
 
 `DIR` is a new, empty folder. The desktop tests run in a hidden desktop with its own home and settings, so they do not

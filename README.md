@@ -5,7 +5,7 @@
 A macOS-inspired look for the Ubuntu desktop, with desktop widgets, a livelier dock and glass
 notifications. One app controls all of it, and it keeps itself up to date.
 
-It uses its own code only. There are no themes or extensions to download from elsewhere, and it never needs `sudo`.
+It uses its own code only. There are no themes or extensions to download from elsewhere, and it needs `sudo` only for the optional login screen.
 
 ![The desktop after a fresh install](docs/desktop.png)
 
@@ -17,6 +17,7 @@ It uses its own code only. There are no themes or extensions to download from el
 - **Top bar:** see-through, with text that turns light or dark to suit the wallpaper
 - **Glass:** blurred notifications, system dialogs and app dialog boxes
 - **Windows:** rounded corners on every window, including browsers
+- **Lock screen:** a large clock over your wallpaper, with a small picture and password box. The login screen can match
 - **Files:** a flat, Finder-style look
 - **Desktop Tweaks:** an app to change or turn off any of this
 - **Updates:** a daily check for new releases
@@ -47,12 +48,13 @@ You can delete the downloaded folder afterwards. Without Git, download the `.tar
 
 ### What the installer changes
 
-Everything is for your user only:
+Everything is for your user only, except the login screen, which is off until you set it up:
 
 | Place | What goes there |
 |---|---|
 | `~/.local/share/dwaidh-tweaks` | The program |
 | `~/.local/share/gnome-shell/extensions/macdock@local` | The dock, widgets, top bar, glass and corners |
+| `~/.local/share/gnome-shell/extensions/maclock@local` | The lock screen |
 | `~/.config/gtk-3.0` and `~/.config/gtk-4.0` | Styles for apps. **This replaces your own `gtk.css`**, if you have one |
 | `~/.config/systemd/user` | The daily update check, and the style for menus |
 | `~/.config/desktop-redesign` | Your settings and widget positions |
@@ -68,6 +70,21 @@ every setting, for changing them in a file or a script.
 
 **Weather** needs a free key from [OpenWeather](https://openweathermap.org/api). Enter it with your city under
 Desktop Widgets. The key is kept in your system keyring, not in a file.
+
+### Login screen
+
+This is the screen you see when the computer starts. It belongs to the whole computer, so it needs your password:
+
+```bash
+sudo ~/.local/share/dwaidh-tweaks/scripts/login-screen.sh on
+```
+
+Or use **Desktop Tweaks → Lock Screen**. It copies your wallpaper to a place the login screen can read, so do this
+again after changing the wallpaper. Everyone who uses the computer sees that picture. Automatic updates never touch
+the login screen; Desktop Tweaks shows when a newer design is ready.
+
+Ubuntu still asks for and checks your password on both screens. If the design cannot load, for example after a GNOME
+update, you get Ubuntu's own screen.
 
 ## Updates
 
@@ -96,7 +113,15 @@ project. Turn them off if you would rather read the changes first.
 This puts back the settings and files you had before. The list settings of Files return to Ubuntu's defaults. A
 saved OpenWeather key stays in your keyring; remove it with the Passwords and Keys app.
 
+If you set up the login screen, remove it first. The uninstaller shows the command.
+
 ## If something goes wrong
+
+- **Trouble at the login screen:** press Ctrl+Alt+F3, sign in there with your user name and password, and run this:
+
+  ```bash
+  sudo ~/.local/share/dwaidh-tweaks/scripts/login-screen.sh off && sudo reboot
+  ```
 
 - **Nothing changed:** log out and back in. GNOME loads this only at login
 - **The desktop acts strangely:** turn off the desktop effects, then log out and back in:
@@ -106,7 +131,7 @@ saved OpenWeather key stays in your keyring; remove it with the Passwords and Ke
   ```
 
 - **It feels slow:** turn off *Round Every Window* and *Glass Effect* in Desktop Tweaks first
-- **See the errors:** `journalctl --user -b | grep macdock`
+- **See the errors:** `journalctl --user -b | grep -E "macdock|maclock"`
 
 ## Known limits
 

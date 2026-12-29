@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# Turns off the Mac-style dock behaviour. Ubuntu's normal dock comes straight back.
+# Turns off the desktop part and the lock screen. Ubuntu's normal ones come straight back.
 set -euo pipefail
-ID=macdock@local
-python3 - "$ID" <<'P'
-import sys
-from gi.repository import Gio
-s=Gio.Settings.new('org.gnome.shell'); i=sys.argv[1]
-s.set_strv('enabled-extensions',[x for x in s.get_strv('enabled-extensions') if x!=i])
-Gio.Settings.sync()
-P
-rm -rf "${HOME:?}/.local/share/gnome-shell/extensions/${ID:?}"
+D="$(cd "$(dirname "$0")/.." && pwd)"
+for ID in maclock@local macdock@local; do
+  python3 -B "$D/scripts/extension.py" off "$ID"
+  rm -rf "${HOME:?}/.local/share/gnome-shell/extensions/${ID:?}"
+done
 systemctl --user stop desktop-eq 2>/dev/null || true
 echo "Off."

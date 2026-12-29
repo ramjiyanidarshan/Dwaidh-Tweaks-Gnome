@@ -15,6 +15,7 @@ dconf write $DK/dash-max-icon-size 40; dconf write /org/gnome/desktop/interface/
 ok "program copied without extras" '[ -x "$P/app/tweaks.py" ] && [ ! -e "$P/tests" ] && [ ! -e "$P/backup" ] && [ ! -e "$P/.git" ]'
 ok "settings applied" '[ "$(dconf read $DK/dock-position)$(dconf read $DK/dash-max-icon-size)" = "'"'BOTTOM'"'24" ]'
 ok "extension on" 'gsettings get org.gnome.shell enabled-extensions | grep -q macdock@local && cmp -s "$D/dock/extension.js" "$HOME/.local/share/gnome-shell/extensions/macdock@local/extension.js"'
+ok "lock screen on" 'gsettings get org.gnome.shell enabled-extensions | grep -q maclock@local && cmp -s "$D/lock/extension.js" "$HOME/.local/share/gnome-shell/extensions/maclock@local/extension.js"'
 ok "widgets placed" '[ "$(python3 -c "import json;print(json.load(open(\"$C/positions.json\"))[\"cpu\"])")" = "[1765, 28]" ]'
 ok "daily check added" '[ -e "$HOME/.config/systemd/user/dwaidh-tweaks-update.timer" ]'
 ok "app starts from the program folder" 'grep -q "Exec=.*$P/app/tweaks.py" "$HOME/.local/share/applications/io.local.DesktopTweaks.desktop"'
@@ -25,10 +26,13 @@ touch "$HOME/.local/share/gnome-shell/extensions/macdock@local/old-file.js"
 "$P/install.sh" --update > "$W/log2" 2>&1; ok "updates" "[ $? = 0 ]"
 ok "update keeps every setting" 'dconf dump / | cmp -s - "$W/changed" && grep -q 99 "$C/settings.json" && grep -q "5, 5" "$C/positions.json"'
 ok "update clears old files" '[ ! -e "$HOME/.local/share/gnome-shell/extensions/macdock@local/old-file.js" ]'
+# an installation from before the lock screen existed gets it with an update
+rm -r "$HOME/.local/share/gnome-shell/extensions/maclock@local"; python3 -B "$D/scripts/extension.py" off maclock@local
+"$P/install.sh" --update > "$W/log4" 2>&1; ok "update adds the lock screen" '[ -e "$HOME/.local/share/gnome-shell/extensions/maclock@local/lock.css" ] && dconf dump / | cmp -s - "$W/changed"'
 "$P/uninstall.sh" > "$W/log3" 2>&1; ok "uninstalls" "[ $? = 0 ]"; cat "$W/log3"
 dconf dump / > "$W/after"; ok "old settings are back" 'diff <(grep -v "^$" "$W/before") <(grep -vE "^$|abled-extensions|^\[org/gnome/shell\]$" "$W/after")'
 ok "old style file is back" 'grep -q mine "$HOME/.config/gtk-4.0/gtk.css"'
-ok "nothing left behind" '[ -z "$(find "$HOME" -path "*dconf*" -prune -o -type f \( -path "*dwaidh*" -o -path "*macdock*" -o -path "*desktop-redesign*" -o -name "glass.css" -o -name "dark-minimal*" \) -print | tee /dev/stderr)" ]'
+ok "nothing left behind" '[ -z "$(find "$HOME" -path "*dconf*" -prune -o -type f \( -path "*dwaidh*" -o -path "*macdock*" -o -path "*maclock*" -o -path "*desktop-redesign*" -o -name "glass.css" -o -name "dark-minimal*" \) -print | tee /dev/stderr)" ]'
 X
 cat > "$W/session.sh" <<'X'
 python3 -B "$D/tests/minibus.py" "$W/run/bus" > "$W/buslog" 2>&1 & B=$!

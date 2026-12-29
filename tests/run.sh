@@ -19,16 +19,17 @@ button-layout='close,minimize,maximize:'
 picture-options='none'
 primary-color='#33415c'
 K
-echo '{"uuid":"shot@test","name":"shot","description":"test","shell-version":["51"]}' > "$T/data/gnome-shell/extensions/shot@test/metadata.json"
+echo '{"uuid":"shot@test","name":"shot","description":"test","shell-version":["51"],"session-modes":["user","unlock-dialog","gdm"]}' > "$T/data/gnome-shell/extensions/shot@test/metadata.json"
 cat "$D/scenario-head.js" "$2" > "$T/data/gnome-shell/extensions/shot@test/extension.js"
 export XDG_RUNTIME_DIR="$T/run" XDG_CONFIG_HOME="$T/cfg" XDG_DATA_HOME="$T/data" XDG_CACHE_HOME="$T/cache" HOME="$T/home" SHOT_OUT="$T/out" XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=ubuntu:GNOME GSETTINGS_BACKEND=keyfile
 export G_RESOURCE_OVERLAYS="/org/gnome/shell/theme/Yaru/gnome-shell-dark.css=$D/../files/shell-dark.css"
 unset WAYLAND_DISPLAY DISPLAY
+[ -z "${FONTS:-}" ] || ln -sfn "$FONTS" "$T/data/fonts"
 python3 "$D/minibus.py" "$T/run/bus" > "$T/buslog" 2>&1 & B=$!
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$T/run/bus" DBUS_SYSTEM_BUS_ADDRESS="unix:path=$T/run/bus"
 for _ in $(seq 100); do [ -S "$T/run/bus" ] && break; sleep 0.1; done; sleep 0.2
 [ -n "${BEFORE:-}" ] && { bash -c "$BEFORE" > "$T/beforelog" 2>&1 & F=$!; sleep 0.8; } # services the desktop should find at start
-timeout -k 3 58 gnome-shell --headless --virtual-monitor 1920x1080 --wayland-display=mactest --mode=ubuntu > "$T/log" 2>&1 & P=$!
+timeout -k 3 58 gnome-shell --headless --virtual-monitor 1920x1080 --wayland-display=mactest --mode="${MODE:-ubuntu}" > "$T/log" 2>&1 & P=$!
 for _ in $(seq 40); do [ -S "$T/run/mactest" ] && break; sleep 0.25; done; sleep 1.5
 WAYLAND_DISPLAY=mactest GDK_BACKEND=wayland timeout 54 bash -c "$3" > "$T/applog" 2>&1 & A=$!
 for _ in $(seq 215); do sleep 0.25; kill -0 $P 2>/dev/null || break; grep -qE 'SHOT (done|failed)' "$T/log" && break; done

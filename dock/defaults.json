@@ -10,6 +10,7 @@
   "widgetScale": 84, "widgetsRight": false,
   "clockRight": true,
   "barClear": true, "barTint": 0,
+  "lockScreen": true,
   "glass": true, "glassBlur": 14, "glassTint": 20,
   "autoUpdate": true
 }

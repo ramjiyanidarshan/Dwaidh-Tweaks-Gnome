@@ -1,5 +1,5 @@
     // Pictures for the README, taken from a fresh install. See look.sh.
-    const ext = Main.extensionManager.lookup('macdock@local'); log(ext?.state === 1 ? 'PASS' : 'FAIL', 'extension runs', ext?.error ?? '');
+    const ext = Main.extensionManager.lookup('macdock@local'); for (let i = 0; i < 50 && ext?.state !== 1; i++) await wait(100); log(ext?.state === 1 ? 'PASS' : 'FAIL', 'extension runs', ext?.error ?? '');
     const w = () => ext.stateObj._widgets.widgets;
     const MT = await import('resource:///org/gnome/shell/ui/messageTray.js');
     const quiet = async () => { for (const s of Main.messageTray.getSources()) s.destroy(); await wait(900); };

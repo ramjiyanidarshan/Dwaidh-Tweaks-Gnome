@@ -67,6 +67,15 @@ The OpenWeather key is not in these files. Desktop Tweaks saves it in the system
 | `barTint` | `0` | 0–90 | Tint behind the text, in percent |
 | `clockRight` | `true` | | Moves the clock, and notifications, to the right |
 
+## Lock screen
+
+| Setting | Default | What it does |
+|---|---|---|
+| `lockScreen` | `true` | Mac-style lock screen. When `false`, the next lock screen is Ubuntu's own |
+
+The login screen has no setting here, because it belongs to the whole computer. Use
+`sudo ~/.local/share/dwaidh-tweaks/scripts/login-screen.sh on` or `off`.
+
 ## Glass
 
 | Setting | Default | Range | What it does |
@@ -115,7 +124,8 @@ These scripts are in `~/.local/share/dwaidh-tweaks/scripts`. Log out and back in
 
 | Script | Part |
 |---|---|
-| `dock-on.sh`, `dock-off.sh` | Dock effects, widgets, top bar, glass and corners |
+| `dock-on.sh`, `dock-off.sh` | Dock effects, widgets, top bar, glass, corners and the lock screen |
 | `shell-on.sh`, `shell-off.sh` | Style of menus and the app drawer, in dark mode |
 | `finder-on.sh`, `finder-off.sh` | Finder-style Files |
 | `glass-on.sh`, `glass-off.sh` | Glass |
+| `login-screen.sh on`, `login-screen.sh off` | The login screen. Needs `sudo` |

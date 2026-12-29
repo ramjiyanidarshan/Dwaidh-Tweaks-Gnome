@@ -1,0 +1,8 @@
+{
+  "uuid": "maclock@local",
+  "name": "Dwaidh Tweaks Lock Screen",
+  "description": "A Mac-style lock screen. Ubuntu still checks the password.",
+  "url": "https://github.com/ramjiyanidarshan/Dwaidh-Tweaks-Gnome",
+  "shell-version": ["51"],
+  "session-modes": ["unlock-dialog"]
+}

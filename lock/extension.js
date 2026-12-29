@@ -14,7 +14,8 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const FACE_TOP = 214;       // from the bottom of the screen to the top of the round picture
 const CLOCK_SPACE = 300;    // kept free for the clock
-const HINT = 'Enter Password';
+const PERSON = 116;         // width of one person in the row on the login screen
+const HINT = 'Enter Password', OTHER = 'Other…';
 const VERTICAL = Clutter.Orientation.VERTICAL, CENTER = Clutter.ActorAlign.CENTER;
 
 const scale = () => St.ThemeContext.get_for_stage(global.stage).scale_factor;
@@ -27,11 +28,11 @@ const freeHeight = height => height - (Main.keyboard.visible ? Main.layoutManage
 const promptTop = (height, needed) => Math.max(0, Math.min(freeHeight(height) - FACE_TOP * scale(), freeHeight(height) - needed - 8 * scale()));
 
 // Picture and name. A person without a picture gets the first letter of their name.
-function makeFace(user) {
+function makeFace(user, ring = false) {
     const face = new St.BoxLayout({style_class: 'maclock-face', orientation: VERTICAL, x_align: CENTER, x_expand: true});
     const avatar = new St.Bin({style_class: 'maclock-avatar', x_align: CENTER});
     const name = new St.Label({style_class: 'maclock-name', x_align: CENTER});
-    face.add_child(avatar);
+    face.add_child(ring ? ringed(avatar) : avatar);
     face.add_child(name);
     const update = () => {
         const text = user?.is_loaded ? user.get_real_name() || user.get_user_name() : '';
@@ -54,6 +55,9 @@ function makeFace(user) {
     update();
     return face;
 }
+
+// Room for a white ring around the chosen person.
+const ringed = avatar => new St.Bin({style_class: 'maclock-ring', x_align: CENTER, child: avatar});
 
 // An empty password box, shown while Ubuntu's own is not on the screen.
 const makePill = (style = '') => new St.Bin({
@@ -312,8 +316,96 @@ class Look {
             const [w, h] = naturalSize(actor);
             return box(area.x1 + (area.x2 - area.x1 - w) / 2, area.y1 + promptTop(area.y2 - area.y1, h), w, h);
         });
+        this._people();
         this._prompt(d._authPrompt);
         this._onlyPerson();
+    }
+
+    // Everybody side by side, as round pictures with their names, and "Other…" for a name that is not shown.
+    // Ubuntu's list keeps doing the work behind them: who is on it, the keyboard, and what a click does.
+    _people() {
+        const d = this._dialog, row = d._userSelectionBox, list = d._userList, other = d._notListedButton;
+        this._set(row, {orientation: Clutter.Orientation.HORIZONTAL});
+        this._set(list._box, {orientation: Clutter.Orientation.HORIZONTAL});
+        this._set(list, {hscrollbar_policy: St.PolicyType.EXTERNAL, vscrollbar_policy: St.PolicyType.NEVER, x_expand: false});
+        this._set(other, {y_align: Clutter.ActorAlign.START});
+
+        const faces = new Map();
+        const fit = () => {
+            const room = Main.layoutManager.primaryMonitor.width * 0.8 - PERSON * scale();
+            list.width = Math.min(list.numItems() * PERSON * scale(), Math.floor(room / PERSON / scale()) * PERSON * scale());
+        };
+        const show = item => {
+            const face = makeFace(item.user, true);
+            item._userWidget.hide();
+            item.child.insert_child_at_index(face, 0);
+            item.accessible_name = item.user.get_real_name() || item.user.get_user_name();
+            faces.set(item, face);
+            item.connect('destroy', () => faces.delete(item));
+            fit();
+        };
+        const id = list.connect('item-added', (_, item) => show(item));
+        this._undo.push(() => {
+            list.disconnect(id);
+            for (const [item, face] of faces) {
+                face.destroy();
+                item._userWidget.show();
+            }
+            list.width = -1;
+        });
+        list._items.forEach(show);
+        this._after(list, 'removeUser', fit);
+        Main.layoutManager.connectObject('monitors-changed', fit, faces);
+        this._undo.push(() => Main.layoutManager.disconnectObject(faces));
+
+        // Ubuntu scrolls up and down to the chosen person. This row scrolls sideways.
+        const reach = (item, duration) => {
+            const {x1, x2} = item.get_allocation_box(), across = list.hadjustment;
+            across.ease((x1 + x2 - across.page_size) / 2, {mode: Clutter.AnimationMode.EASE_OUT_QUAD, duration});
+            return true;
+        };
+        this._instead(list, 'scrollToItem', item => reach(item, 250));
+        this._instead(list, 'jumpToItem', item => reach(item, 0));
+        // The first person is chosen before the row has its size, so look again when that changes.
+        let later = 0;
+        const again = () => {
+            later ||= GLib.idle_add_once(GLib.PRIORITY_DEFAULT, () => {
+                later = 0;
+                const chosen = [...list._items.values()].find(item => item.has_key_focus());
+                if (chosen)
+                    reach(chosen, 0);
+            });
+        };
+        const across = list.hadjustment, ids = ['notify::page-size', 'notify::upper'].map(name => across.connect(name, again));
+        const stop = () => {
+            if (later)
+                GLib.source_remove(later);
+            later = 0;
+        };
+        const gone = list.connect('destroy', stop);
+        this._undo.push(() => {
+            ids.forEach(i => across.disconnect(i));
+            list.disconnect(gone);
+            stop();
+        });
+
+        const label = other.child, face = new St.BoxLayout({style_class: 'maclock-face', orientation: VERTICAL, x_align: CENTER, x_expand: true});
+        face.add_child(ringed(new St.Bin({style_class: 'maclock-avatar other', x_align: CENTER, child: new St.Icon({icon_name: 'view-more-horizontal-symbolic'})})));
+        face.add_child(new St.Label({style_class: 'maclock-name', text: OTHER, x_align: CENTER}));
+        other.child = face;
+        other.label_actor = face.get_last_child();
+        this._undo.push(() => {
+            other.child = label;
+            other.label_actor = label;
+            face.destroy();
+        });
+
+        this._instead(d, '_getCenterActorAllocation', (area, actor) => {
+            if (actor !== row)
+                return undefined;
+            const [w, h] = naturalSize(row);
+            return box(area.x1 + (area.x2 - area.x1 - w) / 2, area.y1 + promptTop(area.y2 - area.y1, h), w, h);
+        });
     }
 
     // With one person on the computer, go straight to the password. The back button still shows the

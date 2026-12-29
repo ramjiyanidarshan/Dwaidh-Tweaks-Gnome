@@ -49,8 +49,8 @@
 .macdock-glass-dark.modal-dialog .modal-dialog-button:default { color: -st-accent-fg-color; background-color: -st-accent-color; }
 .macdock-glass-dark.modal-dialog StEntry { background-color: rgba(0, 0, 0, 0.28); }
 
-/* See-through top bar. The background is set by clearbar.js. */
-#panel.macdock-bar { box-shadow: none !important; }
+/* See-through top bar. The tint is set by clearbar.js. */
+#panel.macdock-bar { background-color: transparent !important; box-shadow: none !important; }
 #panel.macdock-bar:overview { background-color: transparent !important; }
 #panel.macdock-bar .panel-button, #panel.macdock-bar .panel-button.clock-display, #panel.macdock-bar .panel-button .clock { color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.40); }
 #panel.macdock-bar .system-status-icon { color: #ffffff !important; icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.40); }

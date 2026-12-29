@@ -45,8 +45,16 @@
 .maclock .login-dialog-bottom-button-group .login-dialog-button { padding: 9px; color: white; background-color: rgba(255, 255, 255, 0.14); }
 .maclock .login-dialog-bottom-button-group .login-dialog-button:hover, .maclock .login-dialog-bottom-button-group .login-dialog-button:focus { background-color: rgba(255, 255, 255, 0.3); }
 
-/* The list of people, on a computer with more than one. */
-.maclock .login-dialog-user-selection-box { padding-top: 310px; padding-bottom: 60px; }
-.maclock .login-dialog-user-list-item { color: white !important; background-color: rgba(255, 255, 255, 0.14) !important; }
-.maclock .login-dialog-user-list-item:hover, .maclock .login-dialog-user-list-item:focus { background-color: rgba(255, 255, 255, 0.3) !important; }
-.maclock .login-dialog-not-listed-button { background-color: transparent; }
+/* Everybody on the computer, in a row. */
+.maclock .login-dialog-user-selection-box { padding: 0; spacing: 0; }
+.maclock .login-dialog-user-list-view { -st-vfade-offset: 0; -st-hfade-offset: 40px; }
+.maclock .login-dialog-user-list-view .login-dialog-user-list { margin: 0; spacing: 0; }
+.maclock .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item, .maclock .login-dialog-not-listed-button {
+  width: 100px; padding: 8px; margin: 0; border: none; border-radius: 0; color: white; background-color: transparent !important; box-shadow: none !important; }
+.maclock .login-dialog-user-selection-box .maclock-face { padding-bottom: 6px; }
+.maclock .login-dialog-user-selection-box .maclock-avatar { width: 64px; height: 64px; border-radius: 32px; font-size: 29px; }
+.maclock .login-dialog-user-selection-box .maclock-avatar StIcon { icon-size: 30px; }
+.maclock .login-dialog-user-selection-box .maclock-avatar.other { background-gradient-direction: none; background-color: rgba(255, 255, 255, 0.22); }
+.maclock-ring { border: 3px solid transparent; border-radius: 38px; padding: 2px; }
+.maclock .login-dialog-user-list-item:selected .maclock-ring, .maclock .login-dialog-user-list-item:focus .maclock-ring,
+.maclock .login-dialog-not-listed-button:hover .maclock-ring, .maclock .login-dialog-not-listed-button:focus .maclock-ring { border-color: rgba(255, 255, 255, 0.95); }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the lock and login screens in hidden desktops with a made-up login service. Usage: lock.sh WORKDIR [lock+login|broken+people]
+# Tests the lock and login screens in hidden desktops with a made-up login service. Usage: lock.sh WORKDIR [lock+login|broken+people|crowd]
 set -euo pipefail
 D="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p "$1"; R="$(cd "$1" && pwd)"
 [ -z "$(ls -A "$R")" ] || { echo "$R is not empty."; exit 1; }
@@ -12,11 +12,12 @@ run() { # name, mode, people
   printf "%s\n" "[org/gnome/shell]" "enabled-extensions=['$id', 'shot@test']" "welcome-dialog-last-shown-version='99'" \
     "[org/gnome/desktop/interface]" "color-scheme='prefer-dark'" "gtk-theme='Yaru-dark'" "clock-format='12h'" "font-name='Poppins 11'" "enable-animations=${ANIMATE:-true}" \
     "[org/gnome/desktop/background]" "picture-uri='file://$T/photo'" "picture-uri-dark='file://$T/photo'" > "$T/cfg/glib-2.0/settings/keyfile"
-  MODE="$2" FONTS="$HOME/.local/share/fonts" BEFORE="python3 '$D/tests/fake_login.py' '$T' '$3' $2" bash "$D/tests/run.sh" "$T" "$D/tests/lock.js" "sleep 55" > "$T/result" 2>&1 || true
+  MODE="$2" FONTS="$HOME/.local/share/fonts" BEFORE="python3 '$D/tests/fake_login.py' '$T' '$3' $2" bash "$D/tests/run.sh" "$T" "$D/tests/${SCENE:-lock.js}" "sleep 55" > "$T/result" 2>&1 || true
 }
-only="${2:-lock+login broken+people}"
+only="${2:-lock+login broken+people crowd}"
 for pair in $only; do case $pair in
   lock+login) run lock ubuntu 'Sam Lee' & run login gdm 'Sam Lee' & wait;;
+  crowd) SCENE=crowd.js run crowd gdm "Alexandria Montgomery-Fitzgerald$(printf ',Person %s' $(seq 17))";;
   broken+people) BREAK=1 run broken ubuntu 'Sam Lee' & BREAK=1 PEOPLE=two run people gdm 'Sam Lee,Kim Roy' & wait;;
 esac; done
 bad=0

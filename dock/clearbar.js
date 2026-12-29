@@ -8,6 +8,8 @@ export class ClearBar {
         Main.panel.add_style_class_name('macdock-bar');
         this._wallpaper = new Wallpaper(() => this.refresh());
         Main.layoutManager.connectObject('monitors-changed', () => this.refresh(), this);
+        // GNOME replaces the bar's style whenever the app overview opens or closes.
+        Main.panel.connectObject('notify::style', () => this._keep(), this);
     }
 
     refresh() {
@@ -19,12 +21,20 @@ export class ClearBar {
         // The tint is part of what the text is read against, and always helps it.
         this.light = lightText(mix(under, tint, cfg.barTint / 100));
         Main.panel[this.light ? 'remove_style_class_name' : 'add_style_class_name']('macdock-bar-black');
-        Main.panel.set_style(`background-color: rgba(${tint.join()}, ${cfg.barTint / 100}) !important;`);
+        this._style = `background-color: rgba(${tint.join()}, ${cfg.barTint / 100}) !important;`;
+        Main.panel.set_style(this._style);
+    }
+
+    _keep() {
+        const style = Main.panel.get_style() ?? '';
+        if (this._style && !style.includes(this._style))
+            Main.panel.set_style(`${style} ${this._style}`.trim());
     }
 
     destroy() {
         this._wallpaper.destroy();
         Main.layoutManager.disconnectObject(this);
+        Main.panel.disconnectObject(this);
         Main.panel.set_style(null);
         Main.panel.remove_style_class_name('macdock-bar');
         Main.panel.remove_style_class_name('macdock-bar-black');

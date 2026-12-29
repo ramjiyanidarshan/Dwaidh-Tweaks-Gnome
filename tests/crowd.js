@@ -1,0 +1,12 @@
+    // The login screen of a computer with 18 people, one with a very long name.
+    const ok = (n, c, ...x) => log(c ? 'PASS' : 'FAIL', n, ...(c ? [] : x)), until = async (f, t = 6000) => { for (let i = 0; i < t / 100 && !f(); i++) await wait(100); return !!f(); };
+    const shield = Main.screenShield; await until(() => shield._dialog?._maclock); const d = shield._dialog, l = d._userList; await until(() => l.numItems() === 18); await wait(1500);
+    const at = a => { const [x, y] = a.get_transformed_position(), [w, h] = a.get_transformed_size(); return [x, y, w, h].map(Math.round); };
+    ok('first person in view', at(l._box.get_first_child())[0] >= at(l)[0], at(l._box.get_first_child())); ok('row fits the screen', at(l)[0] >= 0 && at(d._notListedButton)[0] + at(d._notListedButton)[2] <= 1920); await shot('crowd1');
+    for (let i = 0; i < 17; i++) await key(Clutter.KEY_Right); await wait(500); const items = [...l._items.values()], sel = items.find(i => i.has_key_focus()); const last = l._box.get_last_child();
+    ok('last person reached', sel === last, items.indexOf(sel)); ok('and in view', at(last)[0] >= at(l)[0] && at(last)[0] + at(last)[2] <= at(l)[0] + at(l)[2] + 1, at(last), at(l)); await shot('crowd2');
+    await key(Clutter.KEY_Right); ok('then Other…', d._notListedButton.has_key_focus()); d._notListedButton.grab_key_focus(); await wait(300); await shot('other'); await key(Clutter.KEY_Return); await until(() => d._authPrompt.visible && d._authPrompt._entryArea.visible); await wait(700); ok('Other asks for a name', d._authPrompt._entry === d._authPrompt._textEntry && d._authPrompt._entryArea.mapped, d._authPrompt._entry?.hint_text); await shot('name');
+    await key(Clutter.KEY_Escape); ok('back to everybody', await until(() => d._userSelectionBox.visible)); await wait(500);
+    const [x, y, w] = at(items[2]); mv(x + 5, y + 5); mv(x + w / 2, y + 40); await wait(400); await click(); ok('a click picks a person', await until(() => d._authPrompt.visible && d._authPrompt._entryArea.visible)); await key(Clutter.KEY_Escape); await until(() => d._userSelectionBox.visible); await wait(500);
+    d._maclock.fail(new Error('on purpose')); await wait(700); ok('Ubuntu’s own list after a failure', items.every(i => i._userWidget.visible && i.child.get_n_children() === 2) && l._box.orientation === Clutter.Orientation.VERTICAL && d._notListedButton.child.text === 'Not listed?'); await shot('failed'); log('done');
+}}

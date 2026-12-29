@@ -1,5 +1,11 @@
 # Changes
 
+## Next release
+
+- The top bar stays clear after you open and close the app overview
+- Login screen: everybody on the computer is shown side by side, as round pictures with their names. "Other…" lets you type a name.
+  If you use the login screen, choose Update in Desktop Tweaks → Lock Screen to get this
+
 ## 1.1.1
 
 - Resting on the Navigator icon in the dock shows your folders, as the Files icon does

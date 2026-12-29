@@ -1,6 +1,6 @@
 # Changes
 
-## Next release
+## 1.1.2
 
 - The top bar stays clear after you open and close the app overview
 - Login screen: everybody on the computer is shown side by side, as round pictures with their names. "Other…" lets you type a name.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs a scenario in a light and a dark hidden desktop at once. Usage: both.sh WORKDIR bar.js|system.js
+# Runs a scenario in a light and a dark hidden desktop at once. Usage: both.sh WORKDIR bar.js|dock.js|system.js
 set -euo pipefail
 D="$(cd "$(dirname "$0")/.." && pwd)"; J="$2"; mkdir -p "$1"; R="$(cd "$1" && pwd)"
 [ -z "$(ls -A "$R")" ] || { echo "$R is not empty."; exit 1; }

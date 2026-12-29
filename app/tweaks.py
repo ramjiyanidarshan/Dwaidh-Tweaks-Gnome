@@ -207,7 +207,7 @@ class Window(Adw.ApplicationWindow):
         self.cslider(g, "Spread", "reach", 80, 320, 10, " px", on)
         g = self.group(p, "Popups")
         self.switch(g, "Window Previews", "Show an app's open windows when resting on its icon", "previews")
-        self.switch(g, "Folders on Files", "Browse your folders when resting on the Files icon", "filesPopup")
+        self.switch(g, "Folders on Files", "Browse your folders when resting on the Files or Navigator icon", "filesPopup")
         self.switch(g, "Trash Contents", "List deleted items when resting on the Trash", "trashPopup")
         self.cslider(g, "Delay", "popupDelay", 100, 1500, 50, " ms")
 

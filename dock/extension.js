@@ -20,7 +20,7 @@ const CLOSE_DELAY = 300;    // time before a popup closes, in ms
 const PREVIEW_W = 220, PREVIEW_H = 135;
 const MAX_FILES = 12;       // items listed for each folder
 
-const FILES_APP = 'org.gnome.Nautilus.desktop';
+const FILES_APPS = ['org.gnome.Nautilus.desktop', 'io.github.ramjiyanidarshan.Navigator.desktop'];
 const TRASH_APP = 'location:trash:';
 const TEXTURE = 96;
 const HELD_DELAY = 200;
@@ -298,7 +298,7 @@ class DockEffect {
         this._closePopup();
         this._popupFor = item.base;
         const windows = cfg.previews ? this._windows(item.app) : [];
-        const files = cfg.filesPopup && item.app?.get_id() === FILES_APP;
+        const files = cfg.filesPopup && FILES_APPS.includes(item.app?.get_id());
         const trash = cfg.trashPopup && !!item.app?.get_id()?.startsWith(TRASH_APP);
         if (!windows.length && !files && !trash)
             return;

@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.1
+
+- Resting on the Navigator icon in the dock shows your folders, as the Files icon does
+
 ## 1.1.0
 
 - Mac-style lock screen: a large clock, your desktop wallpaper, and a small picture and password box

@@ -22,7 +22,7 @@ back into it. Close Desktop Tweaks before you edit the file, because the app wri
 | `zoom` | `43` | 10–150 | How much they grow, in percent |
 | `reach` | `80` | 80–320 | How far the effect spreads, in pixels |
 | `previews` | `true` | | Shows an app's windows when resting on its icon |
-| `filesPopup` | `true` | | Shows your folders when resting on Files |
+| `filesPopup` | `true` | | Shows your folders when resting on Files or Navigator |
 | `trashPopup` | `true` | | Shows deleted items when resting on the Trash |
 | `popupDelay` | `330` | 100–1500 | How long to rest before these open, in milliseconds |
 

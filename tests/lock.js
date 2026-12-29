@@ -22,6 +22,7 @@
     await wait(500); const e = () => p()._entry, spot = at(e()); log('box', spot, 'waiting box', rest); ok('box size', spot.endsWith(',200,32'), spot);
     if (!greeter) { ok('same place as the waiting box', spot === rest, spot, rest); ok('first keys are kept', e().text === 'wro', e().text.length); await type('ng'); }
     else { ok('hint', e().hint_text === 'Enter Password', e().hint_text); ok('no arrow yet', !p()._nextButton.visible); await shot('2-ready'); await type('wrong'); }
+    for (let i = 0; i < 20 && e().text.length !== 5; i++) await wait(100); // the last key may still be on its way
     ok('focus and dots', global.stage.key_focus === e().clutter_text && e().clutter_text.password_char !== '' && e().text.length === 5); ok('arrow while typing', p()._nextButton.visible); await wait(200); await shot('3-typing');
     await key(Clutter.KEY_Return); ok('never without a box', all(p(), /maclock-pill|prompt-entry-area/).some(a => a.mapped)); await until(() => p()?._message.opacity === 255 && p()._message.text, 'the message'); await wait(700);
     ok('message fits', (() => { const [, y, , h] = at(p()._message).split(',').map(Number); return y + h <= 1070; })(), at(p()._message)); ok('says it was wrong', /didn.t work/.test(p()?._message.text), p()?._message.text); ok('box is empty again', e().text === '' && !p()._nextButton.visible); ok('box did not move', at(e()) === spot, at(e())); await shot('4-wrong');

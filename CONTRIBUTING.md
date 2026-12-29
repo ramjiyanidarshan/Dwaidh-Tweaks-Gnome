@@ -31,6 +31,7 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | `python3 -B tests/test_update.py` | The updater, against a pretend GitHub | Python |
 | `tests/install.sh DIR` | Install, update and uninstall in a throwaway home | Ubuntu 26.10 |
 | `tests/both.sh DIR system.js` | System and Bluetooth widgets | GNOME Shell 51 |
+| `tests/both.sh DIR dock.js` | Folder popups in the dock | GNOME Shell 51 |
 | `tests/both.sh DIR bar.js` | The top bar on light and dark wallpapers | GNOME Shell 51 |
 | `tests/glass.sh DIR` | Glass | GNOME Shell 51 |
 | `tests/lock.sh DIR` | The lock and login screens, with a made-up login service and password | GNOME Shell 51 |

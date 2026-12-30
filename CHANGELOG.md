@@ -1,5 +1,9 @@
 # Changes
 
+## Next release
+
+- Desktop Tweaks shows the right version when an update is installed while its window is open
+
 ## 1.2.1
 
 - Pressing Super twice opens the apps panel instead of Ubuntu's own apps page. So do Super+Alt+Up, swiping up from the

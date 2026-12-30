@@ -326,12 +326,14 @@ class Window(Adw.ApplicationWindow):
 
         p = self.add_page("Updates", "software-update-available-symbolic")
         g = self.group(p, "Dwaidh Tweaks Gnome", "New versions come from the project's releases on GitHub.")
-        self.version = Adw.ActionRow(title=f"Version {update.current()}", subtitle="Not checked yet")
+        self.started_as = update.current()
+        self.version = Adw.ActionRow(title=f"Version {self.started_as}", subtitle="Not checked yet")
         self.update_button = Gtk.Button(label="Check Now", valign=Gtk.Align.CENTER)
         self.update_button.connect("clicked", lambda _: self.on_update())
         self.version.add_suffix(self.update_button)
         g.add(self.version)
         self.found = None
+        self.connect("notify::is-active", lambda *_: self.show_version())
         self.switch(g, "Update Automatically", "Checks once a day, installs new versions and tells you", "autoUpdate")
         row = Adw.ActionRow(title="What Is New", subtitle="Opens the list of releases in your browser", activatable=True)
         row.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
@@ -365,6 +367,21 @@ class Window(Adw.ApplicationWindow):
             self.show_login(e.message)
 
     # ---- updates -------------------------------------------------------
+    def show_version(self):
+        """The daily check can install a new version while this window is open. Says so, and returns True."""
+        try:
+            now = update.current()
+        except OSError:
+            return False  # being replaced at this very moment
+        if now == self.started_as:
+            return False
+        self.version.set_title(f"Version {now}")
+        if not self.found or update.number(self.found["version"]) <= update.number(now):
+            self.found = None
+            self.version.set_subtitle("Installed. Log out and back in to finish.")
+            self.update_button.set_label("Check Now")
+        return True
+
     def on_update(self):
         """The button first checks, and then becomes "Install" if there is something new."""
         row, button, found = self.version, self.update_button, self.found
@@ -373,7 +390,10 @@ class Window(Adw.ApplicationWindow):
 
         def work():
             try:
-                result, error = (update.install(found) if found else update.available()), None
+                # Somebody else may have installed it since it was found.
+                if found and update.number(found["version"]) > update.number(update.current()):
+                    update.install(found)
+                result, error = None if found else update.available(), None
             except update.UpdateError as e:
                 result, error = None, str(e)
             except Exception as e:  # never leave the button stuck
@@ -385,12 +405,10 @@ class Window(Adw.ApplicationWindow):
             self.found = None if error else result
             if error:
                 row.set_subtitle(error)
-            elif found:
-                row.set_title(f"Version {found['version']}")
-                row.set_subtitle("Installed. Log out and back in to finish.")
-                button.set_visible(False)
-            else:
-                row.set_subtitle(f"Version {result['version']} is available" if result else "This is the newest version")
+            elif result:
+                row.set_subtitle(f"Version {result['version']} is available")
+            elif not self.show_version():
+                row.set_subtitle("This is the newest version")
             button.set_label("Install" if self.found else "Check Now")
             return False
         threading.Thread(target=work, daemon=True).start()

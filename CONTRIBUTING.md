@@ -30,6 +30,7 @@ have, and include any lines from `journalctl --user -b | grep macdock`.
 | Command | What it checks | What it needs |
 |---|---|---|
 | `python3 -B tests/test_update.py` | The updater, against a pretend GitHub | Python |
+| `tests/app_update.sh DIR` | The Updates page of the app | GNOME Shell 51 |
 | `tests/install.sh DIR` | Install, update and uninstall in a throwaway home | Ubuntu 26.10 |
 | `tests/both.sh DIR system.js` | System and Bluetooth widgets | GNOME Shell 51 |
 | `tests/both.sh DIR dock.js` | Folder popups in the dock | GNOME Shell 51 |

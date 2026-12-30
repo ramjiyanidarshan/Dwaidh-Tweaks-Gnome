@@ -6,14 +6,15 @@
     const NAV = 'io.github.ramjiyanidarshan.Navigator.desktop', OTHER = 'test.other.desktop', FILES = 'org.gnome.Nautilus.desktop';
     for (const [id, name] of [[NAV, 'Navigator'], [OTHER, 'Other']]) GLib.file_set_contents(`${apps}/${id}`, `[Desktop Entry]\nType=Application\nName=${name}\nExec=true\nIcon=folder\n`);
     const system = Shell.AppSystem.get_default(); ok('apps found', await until(() => system.lookup_app(NAV) && system.lookup_app(OTHER)));
-    const dock = new Gio.Settings({schema_id: 'org.gnome.shell.extensions.dash-to-dock'}); dock.set_string('dock-position', 'BOTTOM'); dock.set_boolean('dock-fixed', true);
-    new Gio.Settings({schema_id: 'org.gnome.shell'}).set_strv('favorite-apps', [FILES, NAV, OTHER]);
+    const dock = new Gio.Settings({schema_id: 'org.gnome.shell.extensions.dash-to-dock'}); const shell = new Gio.Settings({schema_id: 'org.gnome.shell'}), icons = [FILES, NAV, OTHER];
+    // On a busy computer the test's settings file can be read again before it is written, which loses these.
+    const keep = () => { if (dock.get_string('dock-position') !== 'BOTTOM') dock.set_string('dock-position', 'BOTTOM'); if (!dock.get_boolean('dock-fixed')) dock.set_boolean('dock-fixed', true); if (shell.get_strv('favorite-apps').join() !== icons.join()) shell.set_strv('favorite-apps', icons); }; keep();
     const effect = () => [...ext.stateObj._effects.values()].at(-1), source = id => effect()?._sources().find(s => s.app?.get_id() === id);
-    ok('icons in the dock', await until(() => [FILES, NAV, OTHER].every(source)));
+    ok('icons in the dock', await until(() => (keep(), icons.every(source))));
     const find = (a, c) => a.style_class?.split(' ').includes(c) ? a : a.get_children().map(x => find(x, c)).find(Boolean);
     const texts = a => [a.text ?? '', ...a.get_children().map(texts)].join(' ');
     // The dock rebuilds its icons after a change, so wait until they stay in place for a second.
-    const settled = async () => { const spots = () => [FILES, NAV, OTHER].map(id => source(id)?.base.get_transformed_position().join() ?? '').join(' '); for (let same = 0, old = '', i = 0; same < 10 && i < 150; i++) { const s = spots(); same = s === old && !s.split(' ').includes('') ? same + 1 : 0; old = s; await wait(100); } };
+    const settled = async () => { const spots = () => [FILES, NAV, OTHER].map(id => source(id)?.base.get_transformed_position().join() ?? '').join(' '); for (let same = 0, old = '', i = 0; same < 10 && i < 150; i++) { keep(); const s = spots(); same = s === old && !s.split(' ').includes('') ? same + 1 : 0; old = s; await wait(100); } };
     const rest = async id => { mv(960, 400); await until(() => !effect()?._popup); await settled(); const [x, y] = source(id).base.get_transformed_position(), [w, h] = source(id).base.get_transformed_size(); mv(x + w / 2, y + h / 2 - 3); await wait(60); mv(x + w / 2, y + h / 2); await until(() => effect()._popup, 4000); await wait(700); return effect()._popup; };
     const file = Gio.File.new_for_path(GLib.get_user_config_dir() + '/desktop-redesign/settings.json'), set = async o => { file.replace_contents(JSON.stringify(o), null, false, 0, null); await wait(900); };
     for (const [id, name] of [[FILES, 'files'], [NAV, 'navigator']]) { const p = await rest(id); ok(`${name} shows folders`, p && find(p, 'macdock-files')); ok(`${name} lists what is inside`, p && texts(p).includes('Sample folder'), p ? texts(p) : 'no popup'); await shot(name); }

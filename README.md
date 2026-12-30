@@ -12,7 +12,7 @@ It uses its own code only. There are no themes or extensions to download from el
 ## What you get
 
 - **Dock:** icons grow under the pointer. Rest on an icon to see its windows, browse your folders or look in the Trash
-- **Apps panel:** a floating sheet of glass with a search box, kinds of apps and suggestions. Open it from the dock or with Super+A
+- **Apps panel:** a floating sheet of glass with a search box, kinds of apps and suggestions. Open it from the dock, with Super+A or by pressing Super twice
 - **Widgets:** clock, calendar, weather, now playing with an equalizer, CPU, memory, graphics and Bluetooth batteries.
   Drag them anywhere; their colours follow the wallpaper
 - **Top bar:** see-through, with text that turns light or dark to suit the wallpaper

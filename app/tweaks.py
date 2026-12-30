@@ -212,7 +212,7 @@ class Window(Adw.ApplicationWindow):
         self.cslider(g, "Delay", "popupDelay", 100, 1500, 50, " ms")
 
         p = self.add_page("Apps Panel", "view-grid-symbolic")
-        g = self.group(p, "Apps Panel", "Opens from the apps button in the dock, or with Super+A. "
+        g = self.group(p, "Apps Panel", "Opens from the apps button in the dock, with Super+A or by pressing Super twice. "
                                         "Its glass follows the settings in Notifications &amp; Dialogs.")
         on = self.switch(g, "Floating Panel", "Off uses Ubuntu's full-screen apps", "launcher")
         self.cslider(g, "Icon Size", "launcherIcon", 40, 96, 4, " px", on)

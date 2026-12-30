@@ -1,5 +1,5 @@
 // The apps panel: a sheet of glass over the desktop with a search box, kinds of apps and every app.
-// It opens from the apps button in the dock and with Super+A. The Super key alone still shows the open windows.
+// It opens from the apps button in the dock, with Super+A and by pressing Super twice. Super once still shows the open windows.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -9,6 +9,7 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 import {AppMenu} from 'resource:///org/gnome/shell/ui/appMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {ControlsState} from 'resource:///org/gnome/shell/ui/overviewControls.js';
 import * as ParentalControls from 'resource:///org/gnome/shell/misc/parentalControlsManager.js';
 import {PopupMenuManager} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {cfg} from './config.js';
@@ -56,6 +57,61 @@ export class Launcher {
             const {controls} = Main.overview._overview;
             this._bind(NORMAL | OVERVIEW, controls._toggleAppsPage.bind(controls));
         };
+        this._replacePage();
+    }
+
+    // Everything else that leads to GNOME's own page of apps opens the panel too: pressing Super twice, Super+Alt+Up,
+    // swiping up from the open windows, the "Apps" entry of the window switcher, and other programs asking for it.
+    _replacePage() {
+        const {overview} = Main, {controls} = overview._overview, {WINDOW_PICKER, APP_GRID} = ControlsState;
+        const own = {
+            _shiftState: (old, direction) => {
+                if (direction === Meta.MotionDirection.UP && controls._stateAdjustment.getStateTransitionParams().finalState >= WINDOW_PICKER)
+                    this.open();
+                else
+                    old(direction);
+            },
+            _onShowAppsButtonToggled: old => {
+                if (controls.dash.showAppsButton.checked && !this._selecting) {
+                    controls.dash.showAppsButton.checked = false;
+                    this.open();
+                } else {
+                    old();
+                }
+            },
+            gestureProgress: (old, progress) => old(Math.min(progress, WINDOW_PICKER)),
+            gestureEnd: (old, target, ...rest) => {
+                old(Math.min(target, WINDOW_PICKER), ...rest);
+                if (target === APP_GRID)
+                    this.open();
+            },
+        };
+        const ownOverview = {
+            show: (old, state, ...rest) => {
+                if (state !== APP_GRID || this._selecting)
+                    old(state, ...rest);
+                else
+                    this.open();
+            },
+            // Pointing out one app, as the software centre can ask for, still needs GNOME's page.
+            selectApp: (old, id) => {
+                this._selecting = true;
+                try {
+                    old(id);
+                } finally {
+                    this._selecting = false;
+                }
+            },
+        };
+        const replaced = [];
+        for (const [object, methods] of [[controls, own], [overview, ownOverview]]) {
+            for (const [name, run] of Object.entries(methods)) {
+                const old = object[name].bind(object);
+                object[name] = (...args) => run(old, ...args);
+                replaced.push([object, name]);
+            }
+        }
+        this._restorePage = () => replaced.forEach(([object, name]) => delete object[name]);
     }
 
     _bind(modes, run) {
@@ -401,6 +457,7 @@ export class Launcher {
     destroy() {
         this._forget();
         this._restoreShortcut();
+        this._restorePage();
         for (const object of [this._system, this._parental, Main.overview, Main.layoutManager])
             object.disconnectObject(this);
         if (this._waiting)

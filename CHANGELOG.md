@@ -1,5 +1,10 @@
 # Changes
 
+## Next release
+
+- Pressing Super twice opens the apps panel instead of Ubuntu's own apps page. So do Super+Alt+Up, swiping up from the
+  open windows, and other programs that ask for the apps page
+
 ## 1.2.0
 
 - A floating apps panel in place of Ubuntu's full-screen apps: a sheet of glass over your desktop with a search box,

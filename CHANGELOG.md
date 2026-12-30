@@ -1,6 +1,6 @@
 # Changes
 
-## Next release
+## 1.2.0
 
 - A floating apps panel in place of Ubuntu's full-screen apps: a sheet of glass over your desktop with a search box,
   kinds of apps, suggestions and every app. Open it from the apps button in the dock or with Super+A.

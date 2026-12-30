@@ -1,6 +1,6 @@
 # Changes
 
-## Next release
+## 1.2.2
 
 - Desktop Tweaks shows the right version when an update is installed while its window is open
 

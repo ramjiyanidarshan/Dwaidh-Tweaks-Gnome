@@ -1,6 +1,6 @@
 # Changes
 
-## Next release
+## 1.2.1
 
 - Pressing Super twice opens the apps panel instead of Ubuntu's own apps page. So do Super+Alt+Up, swiping up from the
   open windows, and other programs that ask for the apps page
